@@ -31,7 +31,7 @@ main:not(.home) p { color: var(--muted); }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero .wrap { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; width: 100%; padding-top: 64px; padding-bottom: 64px; }
 .lead { font-size: clamp(1.1rem, 2.2vw, 1.35rem); color: var(--muted); max-width: 34ch; margin: 0 0 28px; }
-.portrait { width: clamp(160px, 22vw, 240px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 25%;
+.portrait { width: clamp(160px, 22vw, 240px); aspect-ratio: 1; height: auto; border-radius: 50%; object-fit: cover; object-position: 50% 25%;
             border: 3px solid var(--accent); box-shadow: 0 0 0 10px var(--glow), 0 20px 60px rgba(0,0,0,.35); }
 .btn { display: inline-flex; gap: 8px; align-items: center; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none;
        background: var(--accent); color: var(--bg); transition: transform .2s, box-shadow .2s; }
