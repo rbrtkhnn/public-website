@@ -4,57 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robert Kehnen</title>
-<meta name="description" content="Robert Kehnen: software developer and computer science student in Dortmund.">
+<meta name="description" content="Robert Kehnen: computer science student and Java backend developer in Dortmund, building software, books and better habits.">
 <link rel="stylesheet" href="/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%231f7a4d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%234fd18b'/%3E%3C/svg%3E">
+<script src="/script.js" defer></script>
 </head>
 <body>
-<main>
-  <img class="portrait" src="/photo.jpg" alt="Portrait of Robert Kehnen" width="128" height="128">
-  <p class="tag">// hello, world</p>
-  <h1>Robert Kehnen</h1>
-  <p class="lead">Software developer and computer science student in Dortmund. Java backend by day, books, piano and the gym by night.</p>
+<header class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="tag">// developer · student · curious</p>
+      <h1>Robert Kehnen</h1>
+      <p class="lead">I build reliable software, test it until it holds, and keep experimenting with code, books and the human body.</p>
+      <a class="btn" href="#about">Get to know me ↓</a>
+    </div>
+    <img class="portrait" src="/photo.jpg" alt="Portrait of Robert Kehnen" width="240" height="240">
+  </div>
+</header>
 
-  <h2>About</h2>
-  <p>I study computer science with a minor in economics at TU Dortmund. I started working early alongside my studies and spend a lot of time on my own projects, so my studies take a little longer, and I learn a lot along the way.</p>
-  <p>At ICA Traffic I work in Java backend development, after two years in software testing there. That combination taught me to care about quality as much as about features. I co-founded a start-up for digital accessibility and earned TU Dortmund's entrepreneurship certificate for it.</p>
+<main class="home">
+  <section class="block about" id="about" aria-labelledby="about-h">
+    <div class="wrap reveal">
+      <p class="tag">01 · About</p>
+      <h2 id="about-h">Engineer by craft, scientist by habit.</h2>
+      <p>I study <strong>computer science</strong> at TU Dortmund and work as a <strong>Java backend developer</strong>. I came to development through two years of software testing, so I care as much about whether something holds as about what it does.</p>
+      <p>I also <strong>co-founded a start-up for digital accessibility</strong>, because good software should work for everyone.</p>
+      <ul class="facts">
+        <li>📍 Dortmund</li>
+        <li>🎓 TU Dortmund</li>
+        <li>☕ Java backend</li>
+        <li>♿ Accessibility</li>
+      </ul>
+    </div>
+  </section>
 
-  <h2>Experience</h2>
-  <ul class="plain projects">
-    <li><h3>Software Developer</h3><p>Java backend development (working student).</p><span class="meta">ICA Traffic GmbH · since 2026</span></li>
-    <li><h3>Co-founder</h3><p>Start-up for accessibility certification and consulting for people with disabilities.</p><span class="meta">OpenAbility GbR · 2025–2026</span></li>
-    <li><h3>Software Tester</h3><p>Quality assurance and test automation (working student).</p><span class="meta">ICA Traffic GmbH · 2023–2025</span></li>
-    <li><h3>Team lead, residence council</h3><p>Led the student residence council (volunteer).</p><span class="meta">Studierendenwerk Dortmund · 2022–2024</span></li>
-  </ul>
+  <section class="block" id="skills" aria-labelledby="skills-h">
+    <div class="wrap reveal">
+      <p class="tag">02 · Toolbox</p>
+      <h2 id="skills-h">What I work with</h2>
+      <div class="grid">
+        <article class="card"><span class="icon" aria-hidden="true">⚙️</span><h3>Backend</h3><p>Services that stay up and stay readable.</p>
+          <ul class="chips"><li>Java</li><li>Spring</li><li>Hibernate</li><li>SQL</li></ul></article>
+        <article class="card"><span class="icon" aria-hidden="true">🧪</span><h3>Testing</h3><p>Breaking things on purpose, before users do.</p>
+          <ul class="chips"><li>JUnit</li><li>Mockito</li><li>Ranorex</li></ul></article>
+        <article class="card"><span class="icon" aria-hidden="true">🌐</span><h3>Web</h3><p>Clean, accessible pages like this one.</p>
+          <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></article>
+        <article class="card"><span class="icon" aria-hidden="true">🛠️</span><h3>Tools</h3><p>The everyday kit.</p>
+          <ul class="chips"><li>Git</li><li>Docker</li><li>Linux</li><li>IntelliJ</li></ul></article>
+      </div>
+    </div>
+  </section>
 
-  <h2>Education</h2>
-  <ul class="plain projects">
-    <li><h3>B.Sc. Computer Science</h3><p>Minor in economics.</p><span class="meta">TU Dortmund · since 2019</span></li>
-    <li><h3>Certificate in Entrepreneurship</h3><p>Centre for Entrepreneurship &amp; Transfer.</p><span class="meta">TU Dortmund · 2025</span></li>
-  </ul>
+  <section class="block" id="interests" aria-labelledby="interests-h">
+    <div class="wrap reveal">
+      <p class="tag">03 · Beyond code</p>
+      <h2 id="interests-h">What keeps me curious</h2>
+      <div class="grid">
+        <details class="card interest"><summary><span class="icon" aria-hidden="true">📚</span><h3>Writing</h3><span class="sub">Two books in progress.</span><span class="hint" aria-hidden="true">+</span></summary>
+          <p><em>beauty of neutrality</em>, a guide to optimising everyday life, and <em>The Tale of Haku</em>, a fantasy novel.</p></details>
+        <details class="card interest"><summary><span class="icon" aria-hidden="true">🎹</span><h3>Piano</h3><span class="sub">Self-taught, one song at a time.</span><span class="hint" aria-hidden="true">+</span></summary>
+          <p>Learning since 2025. Proof that practice beats talent, slowly.</p></details>
+        <details class="card interest"><summary><span class="icon" aria-hidden="true">🧬</span><h3>Training &amp; nutrition</h3><span class="sub">The body as a long-running experiment.</span><span class="hint" aria-hidden="true">+</span></summary>
+          <p>Strength training since 2017, plus the science behind it: nutrition, recovery, habits. Volleyball and handball before that.</p></details>
+        <details class="card interest"><summary><span class="icon" aria-hidden="true">🤖</span><h3>Building with AI</h3><span class="sub">Working alongside AI, not just using it.</span><span class="hint" aria-hidden="true">+</span></summary>
+          <p>Exploring how AI changes the way we build: this website was made together with an AI that runs on my own server.</p></details>
+      </div>
+    </div>
+  </section>
 
-  <h2>Skills</h2>
-  <ul class="plain projects">
-    <li><h3>Languages</h3><p>Java, JavaScript, SQL, HTML, CSS · basics in Python, C, C++, C#, VHDL</p></li>
-    <li><h3>Frameworks &amp; tools</h3><p>Spring, Hibernate, JUnit, Mockito, Ranorex · Git, Docker, IntelliJ, VS Code, Linux</p></li>
-  </ul>
-
-  <h2>Beyond code</h2>
-  <ul class="plain projects">
-    <li><h3>Writing</h3><p>Two books in progress: <em>beauty of neutrality</em>, a guide to lifestyle optimisation, and <em>The Tale of Haku</em>, a fantasy novel.</p></li>
-    <li><h3>Piano</h3><p>Teaching myself since 2025.</p></li>
-    <li><h3>Training &amp; nutrition science</h3><p>Bodybuilding since 2017; volleyball and handball in clubs before that.</p></li>
-  </ul>
-
-  <h2>Contact</h2>
-  <p class="contact">
-    <a href="mailto:khnnrbrt@gmail.com">Email</a>
-    <a href="https://github.com/rbrtkhnn">GitHub</a>
-    <a href="https://www.linkedin.com/in/rbrtkhnn">LinkedIn</a>
-  </p>
+  <section class="block" id="projects" aria-labelledby="projects-h">
+    <div class="wrap reveal">
+      <p class="tag">04 · Lab</p>
+      <h2 id="projects-h">Projects</h2>
+      <div class="grid">
+        <article class="card project"><span class="badge">live</span><span class="icon" aria-hidden="true">🧭</span><h3>This website</h3><p>Hand-written HTML, CSS and a little JavaScript. No frameworks, no trackers.</p></article>
+        <article class="card project"><span class="badge">in use</span><span class="icon" aria-hidden="true">🗓️</span><h3>Personal productivity app</h3><p>A private day planner that mixes events, tasks and habits in one ordered day.</p></article>
+        <article class="card project"><span class="badge">soon</span><span class="icon" aria-hidden="true">🎮</span><h3>Games</h3><p>Small browser games. Write-ups will appear here.</p></article>
+      </div>
+    </div>
+  </section>
 </main>
+
 <footer>
-  <span class="meta">robertkehnen.com</span>
+  <span>© <span id="year">2026</span> Robert Kehnen</span>
   <a href="/datenschutz.html">Datenschutz</a>
 </footer>
 </body>
