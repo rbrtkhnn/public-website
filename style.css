@@ -50,7 +50,7 @@ section.block:nth-of-type(even) { background: var(--bg2); }
 .about p:not(.tag) { font-size: 1.15rem; max-width: 62ch; color: var(--muted); margin: 0 0 16px; }
 .about strong { color: var(--text); font-weight: 600; }
 .facts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; padding: 0; list-style: none; }
-.facts li { font: .85rem var(--mono); padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); background: var(--card); }
+.facts li { display: flex; align-items: center; gap: 8px; font: .85rem var(--mono); padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); background: var(--card); }
 
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
@@ -59,18 +59,20 @@ section.block:nth-of-type(even) { background: var(--bg2); }
 .interest:hover, .interest:focus-within, .card:has(.stretch):hover, .card:has(.stretch):focus-within { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 16px 40px var(--glow); }
 .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
 .card p { margin: 0; color: var(--muted); }
-.card .icon { font-size: 1.6rem; display: block; margin-bottom: 14px; }
+.icon { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; color: var(--accent); }
+.card .icon { display: block; width: 28px; height: 28px; margin-bottom: 14px; }
+.facts .icon { width: 1.2em; height: 1.2em; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
 .chips li { font: .8rem var(--mono); padding: 5px 10px; border-radius: 8px; background: var(--glow); color: var(--accent); }
 
 /* Interests: native <details>, opens on click/tap/Enter without JS */
 .interest summary { list-style: none; cursor: pointer; }
 .interest summary::-webkit-details-marker { display: none; }
-.interest .hint { position: absolute; top: 18px; right: 20px; font: 1.3rem var(--mono); color: var(--accent); transition: transform .3s; }
+.interest .hint { position: absolute; top: 24px; right: 24px; font: 1.3rem/28px var(--mono); color: var(--accent); transition: transform .3s; }
 .interest[open] .hint { transform: rotate(45deg); }
 .interest > p { margin-top: 12px; color: var(--text); }
 
-.project .badge { position: absolute; top: 18px; right: 18px; font: .75rem var(--mono); color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 3px 8px; }
+.project .badge { position: absolute; top: 27px; right: 24px; font: .75rem/14px var(--mono); color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 3px 8px; }
 
 /* Scroll reveal (only when JS adds .js to <html>) */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
