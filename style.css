@@ -16,7 +16,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .tag { font: 500 .78rem/1 var(--mono); color: var(--accent); letter-spacing: .12em; text-transform: uppercase; }
 h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1.05; letter-spacing: -.035em; margin: 14px 0 16px; }
-h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); letter-spacing: -.02em; margin: 8px 0 28px; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; margin: 12px 0 28px; }
 .wrap, main:not(.home), footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
 /* Plain text pages (Datenschutz) */
@@ -24,6 +24,8 @@ main:not(.home) { max-width: 720px; padding-top: 64px; padding-bottom: 48px; }
 main:not(.home) h1 { font-size: clamp(2rem, 5vw, 2.6rem); }
 main:not(.home) h2 { font-size: 1.1rem; margin: 40px 0 10px; }
 main:not(.home) p { color: var(--muted); }
+
+main:not(.home):not(.game) + footer { max-width: 720px; }
 
 /* Hero */
 .hero { position: relative; min-height: 92vh; display: flex; align-items: center; overflow: hidden;
@@ -43,17 +45,18 @@ main:not(.home) p { color: var(--muted); }
 }
 
 /* Sections */
-section.block { padding: 96px 0; border-top: 1px solid var(--line); }
+section.block { padding: clamp(56px, 9vw, 96px) 0; border-top: 1px solid var(--line); }
 section.block:nth-of-type(even) { background: var(--bg2); }
-.about p { font-size: 1.15rem; max-width: 62ch; color: var(--muted); margin: 0 0 16px; }
+.about p:not(.tag) { font-size: 1.15rem; max-width: 62ch; color: var(--muted); margin: 0 0 16px; }
 .about strong { color: var(--text); font-weight: 600; }
 .facts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; padding: 0; list-style: none; }
 .facts li { font: .85rem var(--mono); padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); background: var(--card); }
 
-.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
         transition: transform .25s, border-color .25s, box-shadow .25s; overflow: hidden; }
-.card:hover, .card:focus-within { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 16px 40px var(--glow); }
+/* Only cards that open or lead somewhere lift */
+.interest:hover, .interest:focus-within, .card:has(.stretch):hover, .card:has(.stretch):focus-within { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 16px 40px var(--glow); }
 .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
 .card p { margin: 0; color: var(--muted); }
 .card .icon { font-size: 1.6rem; display: block; margin-bottom: 14px; }
@@ -67,7 +70,7 @@ section.block:nth-of-type(even) { background: var(--bg2); }
 .interest[open] .hint { transform: rotate(45deg); }
 .interest > p { margin-top: 12px; color: var(--text); }
 
-.project .badge { position: absolute; top: 18px; right: 18px; font: .7rem var(--mono); color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 3px 8px; }
+.project .badge { position: absolute; top: 18px; right: 18px; font: .75rem var(--mono); color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 3px 8px; }
 
 /* Scroll reveal (only when JS adds .js to <html>) */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
@@ -83,7 +86,7 @@ footer { padding-top: 28px; padding-bottom: 40px; border-top: 1px solid var(--li
 
 /* Language switch, top right of the hero; two static pages (/ German, /en/ English), no storage */
 .lang { position: absolute; top: 18px; right: 24px; z-index: 2; display: flex; border: 1px solid var(--line); border-radius: 999px; background: var(--card); overflow: hidden; }
-.lang a { font: 600 .8rem/1 var(--mono); padding: 8px 12px; color: var(--muted); text-decoration: none; }
+.lang a { font: 600 .8rem/1 var(--mono); padding: 12px 14px; color: var(--muted); text-decoration: none; }
 .lang a[aria-current] { background: var(--accent); color: var(--bg); }
 .lang a:not([aria-current]):hover { color: var(--accent); }
 
@@ -92,7 +95,7 @@ footer { padding-top: 28px; padding-bottom: 40px; border-top: 1px solid var(--li
 .card a.stretch::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
 
 /* Games page */
-main.game { max-width: 820px; }
+main.game, main.game + footer { max-width: 820px; }
 main.game h2 { margin-top: 32px; }
 .board { margin: 24px 0 16px; }
 .board canvas { display: block; border-radius: 12px; border: 1px solid var(--line); touch-action: none; cursor: crosshair; }
