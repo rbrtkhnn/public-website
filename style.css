@@ -80,3 +80,9 @@ section.block:nth-of-type(even) { background: var(--bg2); }
 footer { padding-top: 28px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem;
          display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
 .interest .sub { display: block; color: var(--muted); }
+
+/* Language switch, top right of the hero; two static pages (/ German, /en/ English), no storage */
+.lang { position: absolute; top: 18px; right: 24px; z-index: 2; display: flex; border: 1px solid var(--line); border-radius: 999px; background: var(--card); overflow: hidden; }
+.lang a { font: 600 .8rem/1 var(--mono); padding: 8px 12px; color: var(--muted); text-decoration: none; }
+.lang a[aria-current] { background: var(--accent); color: var(--bg); }
+.lang a:not([aria-current]):hover { color: var(--accent); }
