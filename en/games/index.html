@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games · Robert Kehnen</title>
-<meta name="description" content="Small browser games by Robert Kehnen: Conway's Game of Life to play with.">
+<meta name="description" content="Small browser games by Robert Kehnen: Conway's Game of Life and a reaction test to play with.">
 <link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/">
 <link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/">
 <link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/spiele/">
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
 <script src="/spiele/life.js" defer></script>
+<script src="/spiele/reaction.js" defer></script>
 </head>
 <body>
 <nav class="lang" aria-label="Language"><a href="/spiele/" lang="de" hreflang="de">DE</a><a href="/en/games/" aria-current="page">EN</a></nav>
@@ -23,6 +24,13 @@
     <button id="run" class="btn" data-start="Start" data-pause="Pause" aria-pressed="false">Start</button>
     <button id="step">Step</button><button id="random">Random</button><button id="clear">Clear</button>
     <span class="stats">Generation <b id="gen">0</b> · alive <b id="alive">0</b></span>
+  </div>
+  <h2>Reaction test</h2>
+  <p>How fast are you? Wait until the field turns green, then tap, click or press space. About 200 to 300 ms is typical. The score is the median of your last five tries; nothing is stored.</p>
+  <button id="pad" class="pad" data-start="Click to start" data-wait="Wait …" data-go="Now!" data-early="Too early! Again" data-again="again">Click to start</button>
+  <div class="controls">
+    <button id="rt-reset">Reset</button>
+    <span class="stats">last <b id="rt-last">–</b> · median (5) <b id="rt-median">–</b> · tries <b id="rt-n">0</b></span>
   </div>
 </main>
 <footer>

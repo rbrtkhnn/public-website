@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spiele · Robert Kehnen</title>
-<meta name="description" content="Kleine Browserspiele von Robert Kehnen: Conways Game of Life zum Ausprobieren.">
+<meta name="description" content="Kleine Browserspiele von Robert Kehnen: Conways Game of Life und ein Reaktionstest zum Ausprobieren.">
 <link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/">
 <link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/">
 <link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/spiele/">
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
 <script src="/spiele/life.js" defer></script>
+<script src="/spiele/reaction.js" defer></script>
 </head>
 <body>
 <nav class="lang" aria-label="Sprache"><a href="/spiele/" aria-current="page">DE</a><a href="/en/games/" lang="en" hreflang="en">EN</a></nav>
@@ -23,6 +24,13 @@
     <button id="run" class="btn" data-start="Start" data-pause="Pause" aria-pressed="false">Start</button>
     <button id="step">Schritt</button><button id="random">Zufall</button><button id="clear">Leeren</button>
     <span class="stats">Generation <b id="gen">0</b> · lebend <b id="alive">0</b></span>
+  </div>
+  <h2>Reaktionstest</h2>
+  <p>Wie schnell reagierst du? Warte, bis das Feld grün wird, dann tippe, klicke oder drück die Leertaste. Typisch sind etwa 200 bis 300 ms. Gezählt wird der Median deiner letzten fünf Versuche, gespeichert wird nichts.</p>
+  <button id="pad" class="pad" data-start="Klicken zum Starten" data-wait="Warten …" data-go="Jetzt!" data-early="Zu früh! Nochmal" data-again="nochmal">Klicken zum Starten</button>
+  <div class="controls">
+    <button id="rt-reset">Zurücksetzen</button>
+    <span class="stats">letzter <b id="rt-last">–</b> · Median (5) <b id="rt-median">–</b> · Versuche <b id="rt-n">0</b></span>
   </div>
 </main>
 <footer>
