@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiele · Robert Kehnen</title>
+<meta name="description" content="Kleine Browserspiele von Robert Kehnen: Conways Game of Life zum Ausprobieren.">
+<link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/">
+<link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/">
+<link rel="stylesheet" href="/style.css?v=4">
+<script src="/spiele/life.js" defer></script>
+</head>
+<body>
+<nav class="lang" aria-label="Sprache"><a href="/spiele/" aria-current="page">DE</a><a href="/en/games/" lang="en" hreflang="en">EN</a></nav>
+<main class="game">
+  <p class="tag"><a href="/#projects">← robertkehnen.com</a></p>
+  <h1>Spiele</h1>
+  <h2>Game of Life</h2>
+  <p>Ein Raster, vier Regeln, unendlich viele Muster (John Conway, 1970). Jede Zelle lebt weiter, wenn sie zwei oder drei lebende Nachbarn hat, und erwacht bei genau drei. Zeichne Zellen mit Maus oder Finger und drück Start.</p>
+  <div class="board"><canvas id="life" aria-label="Game of Life"></canvas></div>
+  <div class="controls">
+    <button id="run" class="btn" data-start="Start" data-pause="Pause" aria-pressed="false">Start</button>
+    <button id="step">Schritt</button><button id="random">Zufall</button><button id="clear">Leeren</button>
+    <span class="stats">Generation <b id="gen">0</b> · lebend <b id="alive">0</b></span>
+  </div>
+</main>
+<footer>
+  <span>© 2026 Robert Kehnen</span>
+  <a href="/datenschutz.html">Datenschutz</a>
+</footer>
+</body>
+</html>
