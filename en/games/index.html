@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games · Robert Kehnen</title>
-<meta name="description" content="Small browser games by Robert Kehnen: Conway's Game of Life and a reaction test to play with.">
+<meta name="description" content="Small browser games by Robert Kehnen: Conway's Game of Life, a reaction test and a dice game with a coach.">
 <link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/">
 <link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/">
 <link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/spiele/">
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/style.css?v=9">
 <script src="/spiele/life.js" defer></script>
 <script src="/spiele/reaction.js" defer></script>
+<script src="/spiele/dice-engine.js" defer></script>
+<script src="/spiele/dice.js" defer></script>
 </head>
 <body>
 <nav class="lang" aria-label="Language"><a href="/spiele/" lang="de" hreflang="de">DE</a><a href="/en/games/" aria-current="page">EN</a></nav>
@@ -32,6 +34,15 @@
     <button id="rt-reset">Reset</button>
     <span class="stats">last <b id="rt-last">–</b> · median (5) <b id="rt-median">–</b> · tries <b id="rt-n">0</b></span>
   </div>
+  <h2>Dice with a coach</h2>
+  <p>Five dice, three throws, 13 boxes. A program has worked the whole game out: after every choice the coach tells you what it cost on average, and at the end how much was luck and how much was you. Nothing is stored.</p>
+  <div id="dice" class="dice"></div>
+  <div class="controls">
+    <button id="throw" class="btn">New game</button>
+    <span class="stats">points <b id="total">0</b> · given away <b id="lost">0.0</b></span>
+  </div>
+  <div id="coach" class="coach" aria-live="polite"></div>
+  <div id="sheet" class="sheet"></div>
 </main>
 <footer>
   <span>© 2026 Robert Kehnen</span>

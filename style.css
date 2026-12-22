@@ -110,3 +110,24 @@ main.game h2 { margin-top: 32px; }
 .pad[data-state="wait"] { background: var(--bg2); color: var(--muted); }
 .pad[data-state="go"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 .pad[data-state="early"] { border-color: var(--warn); color: var(--warn); }
+
+/* Dice with a coach */
+.dice { display: flex; gap: 12px; margin: 24px 0 16px; }
+.die { flex: 0 1 64px; aspect-ratio: 1; padding: 9px; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center;
+       border: 2px solid var(--muted); border-radius: 14px; background: var(--card); cursor: pointer; touch-action: manipulation; }
+.die:disabled { cursor: default; }
+.die i { width: 72%; aspect-ratio: 1; border-radius: 50%; }
+.die i.on { background: var(--text); }
+.die[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); }
+.die[aria-pressed="true"] i.on { background: var(--bg); }
+.controls button:disabled { opacity: .5; cursor: default; }
+.coach { min-height: 5.6em; margin: 16px 0; }
+main.game .coach p { margin: 0; color: var(--text); }
+.sheet { display: grid; grid-auto-flow: column; grid-template: repeat(7, auto) / 1fr 1fr; gap: 8px; margin-bottom: 24px; }
+.box { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; font: .95rem/1.2 system-ui, sans-serif; text-align: left;
+       color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 10px; }
+.box b { font: 600 .95rem var(--mono); }
+.box[data-state="open"] { color: var(--text); background: var(--card); border-color: var(--muted); cursor: pointer; }
+.box[data-state="open"]:hover { border-color: var(--accent); }
+.box[data-state="done"] { color: var(--text); }
+.box[data-state="done"] b { color: var(--accent); }

@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spiele · Robert Kehnen</title>
-<meta name="description" content="Kleine Browserspiele von Robert Kehnen: Conways Game of Life und ein Reaktionstest zum Ausprobieren.">
+<meta name="description" content="Kleine Browserspiele von Robert Kehnen: Conways Game of Life, ein Reaktionstest und ein Würfelspiel mit Trainer.">
 <link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/">
 <link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/">
 <link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/spiele/">
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/style.css?v=9">
 <script src="/spiele/life.js" defer></script>
 <script src="/spiele/reaction.js" defer></script>
+<script src="/spiele/dice-engine.js" defer></script>
+<script src="/spiele/dice.js" defer></script>
 </head>
 <body>
 <nav class="lang" aria-label="Sprache"><a href="/spiele/" aria-current="page">DE</a><a href="/en/games/" lang="en" hreflang="en">EN</a></nav>
@@ -32,6 +34,15 @@
     <button id="rt-reset">Zurücksetzen</button>
     <span class="stats">letzter <b id="rt-last">–</b> · Median (5) <b id="rt-median">–</b> · Versuche <b id="rt-n">0</b></span>
   </div>
+  <h2>Würfeln mit Trainer</h2>
+  <p>Fünf Würfel, drei Würfe, 13 Felder. Ein Programm hat das Spiel vollständig durchgerechnet: Der Trainer sagt dir nach jeder Entscheidung, was sie im Schnitt gekostet hat, und am Ende, was Glück war und was du. Gespeichert wird nichts.</p>
+  <div id="dice" class="dice"></div>
+  <div class="controls">
+    <button id="throw" class="btn">Neues Spiel</button>
+    <span class="stats">Punkte <b id="total">0</b> · verschenkt <b id="lost">0,0</b></span>
+  </div>
+  <div id="coach" class="coach" aria-live="polite"></div>
+  <div id="sheet" class="sheet"></div>
 </main>
 <footer>
   <span>© 2026 Robert Kehnen</span>
