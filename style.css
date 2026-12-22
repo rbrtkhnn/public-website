@@ -123,7 +123,7 @@ main.game h2 { margin-top: 32px; }
 .controls button:disabled { opacity: .5; cursor: default; }
 .coach { min-height: 5.6em; margin: 16px 0; }
 main.game .coach p { margin: 0; color: var(--text); }
-.sheet { display: grid; grid-auto-flow: column; grid-template: repeat(7, auto) / 1fr 1fr; gap: 8px; margin-bottom: 24px; }
+.sheet { display: grid; grid-auto-flow: column; grid-template: repeat(7, auto) / repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 24px; }
 .box { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; font: .95rem/1.2 system-ui, sans-serif; text-align: left;
        color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 10px; }
 .box b { font: 600 .95rem var(--mono); }
@@ -131,3 +131,10 @@ main.game .coach p { margin: 0; color: var(--text); }
 .box[data-state="open"]:hover { border-color: var(--accent); }
 .box[data-state="done"] { color: var(--text); }
 .box[data-state="done"] b { color: var(--accent); }
+.box span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (forced-colors: active) {
+  .die i.on { background: CanvasText; }
+  .die[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; }
+  .die[aria-pressed="true"] i.on { background: HighlightText; }
+}
