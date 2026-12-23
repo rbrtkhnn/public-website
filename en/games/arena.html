@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena · Robert Kehnen</title>
+<meta name="description" content="A small survival game in the browser: survive the waves, collect coins, buy gear.">
+<link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/arena.html">
+<link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/arena.html">
+<link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/spiele/arena.html">
+<link rel="stylesheet" href="/style.css?v=13">
+<script src="/spiele/arena-engine.js?v=1" defer></script>
+<script src="/spiele/arena.js?v=1" defer></script>
+</head>
+<body>
+<nav class="lang" aria-label="Language"><a href="/spiele/arena.html" lang="de" hreflang="de">DE</a><a href="/en/games/arena.html" aria-current="page">EN</a></nav>
+<main class="game">
+  <p class="tag"><a href="/en/games/">← Games</a></p>
+  <h1>Arena</h1>
+  <p>You move, the shooting happens by itself. Survive the wave, collect coins, buy gear in between. Every wave is harder than the last and there is no end. How far do you get?</p>
+  <div id="arena" class="arena">
+    <div class="arena-top">
+      <span><progress id="hp" max="20" value="20" aria-label="Health">20/20</progress><b id="hptext" aria-hidden="true">20/20</b></span>
+      <span>wave <b id="wave">–</b></span><span>left <b id="left">–</b> s</span><span>coins <b id="coins">0</b></span><span>points <b id="points">0</b></span>
+      <button id="pause" type="button" aria-label="Pause">II</button>
+    </div>
+    <div id="stage" class="stage"><canvas id="field" role="img" aria-label="Playing field" tabindex="-1"></canvas></div>
+    <button id="dash" type="button" tabindex="-1">Dash</button>
+    <div id="panel" class="panel" hidden></div>
+  </div>
+  <h2>Your top 10</h2>
+  <p id="none"></p>
+  <ol id="scores" class="scores"></ol>
+  <div class="controls"><button id="clear" type="button" hidden>Delete top ten</button></div>
+  <p>The top ten is kept only in your browser's storage, and only once you enter a name. Nobody else can see it.</p>
+</main>
+<footer>
+  <span>© 2026 Robert Kehnen</span>
+  <nav class="legal-links" aria-label="Legal"><a href="/en/legal-notice.html">Legal notice</a><a href="/en/privacy.html">Privacy</a></nav>
+</footer>
+</body>
+</html>

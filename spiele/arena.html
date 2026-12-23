@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena · Robert Kehnen</title>
+<meta name="description" content="Ein kleines Überlebensspiel im Browser: Wellen überstehen, Münzen sammeln, Ausrüstung kaufen.">
+<link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/arena.html">
+<link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/arena.html">
+<link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/spiele/arena.html">
+<link rel="stylesheet" href="/style.css?v=13">
+<script src="/spiele/arena-engine.js?v=1" defer></script>
+<script src="/spiele/arena.js?v=1" defer></script>
+</head>
+<body>
+<nav class="lang" aria-label="Sprache"><a href="/spiele/arena.html" aria-current="page">DE</a><a href="/en/games/arena.html" lang="en" hreflang="en">EN</a></nav>
+<main class="game">
+  <p class="tag"><a href="/spiele/">← Spiele</a></p>
+  <h1>Arena</h1>
+  <p>Du läufst, geschossen wird von allein. Überleb die Welle, sammle Münzen, kauf dazwischen Ausrüstung. Jede Welle ist härter als die letzte, ein Ende gibt es nicht. Wie weit kommst du?</p>
+  <div id="arena" class="arena">
+    <div class="arena-top">
+      <span><progress id="hp" max="20" value="20" aria-label="Leben">20/20</progress><b id="hptext" aria-hidden="true">20/20</b></span>
+      <span>Welle <b id="wave">–</b></span><span>noch <b id="left">–</b> s</span><span>Münzen <b id="coins">0</b></span><span>Punkte <b id="points">0</b></span>
+      <button id="pause" type="button" aria-label="Pause">II</button>
+    </div>
+    <div id="stage" class="stage"><canvas id="field" role="img" aria-label="Spielfeld" tabindex="-1"></canvas></div>
+    <button id="dash" type="button" tabindex="-1">Sprung</button>
+    <div id="panel" class="panel" hidden></div>
+  </div>
+  <h2>Deine Top 10</h2>
+  <p id="none"></p>
+  <ol id="scores" class="scores"></ol>
+  <div class="controls"><button id="clear" type="button" hidden>Bestenliste löschen</button></div>
+  <p>Die Bestenliste liegt nur im Speicher deines Browsers, und erst dann, wenn du einen Namen einträgst. Niemand sonst sieht sie.</p>
+</main>
+<footer>
+  <span>© 2026 Robert Kehnen</span>
+  <nav class="legal-links" aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
+</footer>
+</body>
+</html>

@@ -178,3 +178,69 @@ main.game .say { margin: 0 0 16px; color: var(--text); min-height: 3.3em; }
 .moves[hidden] { display: none; }
 .moves b { font-weight: 400; color: var(--muted); }
 @media (forced-colors: active) { .sq, .figure, .promo button { forced-color-adjust: none; } }
+
+/* Arena (wave game): part of the page before a run, the whole screen during one */
+.locked { overflow: hidden; overscroll-behavior: none; }
+.arena { position: relative; margin: 24px 0 16px; }
+.arena-top { position: relative; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; min-height: 44px; margin-bottom: 10px; padding-right: 60px; font: .85rem var(--mono); color: var(--muted); }
+.arena-top b { color: var(--text); }
+.arena-top progress { width: 84px; height: 12px; vertical-align: middle; margin-right: 6px; accent-color: var(--accent); }
+#pause { position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; border: 1px solid var(--muted); border-radius: 50%; background: var(--card); color: var(--text); font: 700 .9rem/1 var(--mono); cursor: pointer; }
+.arena:not(.playing) .arena-top { display: none; }
+.stage { display: grid; place-items: center; min-height: 0; min-width: 0; }
+.stage canvas { display: block; border-radius: 12px; outline: 0; }
+.panel { position: absolute; inset: 0; margin: auto; width: min(100% - 32px, 480px); height: fit-content; max-height: calc(100% - 32px); overflow-y: auto; padding: 20px; border: 1px solid var(--muted); border-radius: 18px; background: var(--bg); }
+.panel[hidden] { display: none; }
+main.game .panel h2 { margin: 0 0 8px; font-size: 1.4rem; outline: 0; }
+main.game .panel p { margin: 12px 0 0; font-size: .95rem; line-height: 1.45; }
+main.game .panel .money { margin: 0; color: var(--text); }
+main.game .panel .warn { color: var(--warn); font-weight: 600; }
+.panel .controls:not(:first-child) { margin-top: 16px; }
+.arena.playing { position: fixed; inset: 0; z-index: 10; margin: 0; padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--bg); touch-action: none; user-select: none; -webkit-user-select: none; }
+.playing .panel { touch-action: pan-y; }
+#dash { display: none; }
+@media (pointer: coarse) {
+  .playing #dash { display: block; position: absolute; right: max(20px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); width: 76px; height: 76px; border: 2px solid var(--muted); border-radius: 50%; background: var(--card); color: var(--muted); font: 600 .85rem system-ui, sans-serif; opacity: .8; touch-action: none; }
+  .playing #dash.ready { border-color: var(--accent); color: var(--accent); }
+}
+@media (pointer: coarse) and (orientation: portrait) { .playing .stage { align-items: start; } }
+.offers { display: grid; gap: 8px; margin-top: 12px; }
+.offer { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; min-height: 64px; padding: 10px 14px; text-align: left; font: .9rem/1.35 system-ui, sans-serif; color: var(--text); background: var(--card); border: 1px solid var(--muted); border-radius: 12px; cursor: pointer; }
+.offer strong { font-size: 1rem; }
+.offer b { grid-column: 2; grid-row: 1; font: 600 .85rem/1.6 var(--mono); color: var(--accent); }
+.offer span { grid-column: 1 / -1; color: var(--muted); }
+.offer:hover:not(:disabled) { border-color: var(--accent); }
+.offer:disabled { cursor: default; border-color: var(--line); } .offer:disabled b { color: var(--muted); }
+.offer.sold { place-content: center; color: var(--muted); border-style: dashed; cursor: default; }
+.who { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.who label { width: 100%; font-size: .9rem; color: var(--muted); }
+.who input { flex: 1; min-width: 0; padding: 10px 14px; font: 1rem system-ui, sans-serif; color: var(--text); background: var(--card); border: 1px solid var(--muted); border-radius: 999px; }
+.who button { border: 0; font: 600 .9rem system-ui, sans-serif; cursor: pointer; }
+.scores { max-width: 420px; margin: 12px 0; padding-left: 2.2em; font-size: .95rem; }
+.scores li { padding: 4px 0; } .scores li b { float: right; white-space: nowrap; margin-left: 12px; } .scores li::marker { color: var(--muted); font-family: var(--mono); }
+.scores li span { overflow-wrap: anywhere; }
+.scores b { font: 600 .9rem var(--mono); color: var(--accent); }
+.scores:empty { display: none; }
+
+/* Reading pages for the books (made by bin/book-page on the server) */
+main.book { max-width: 700px; }
+main.book h1 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 600; letter-spacing: -.02em; }
+main.book .by { margin: 0; font-family: Georgia, serif; font-style: italic; }
+main.book .state { font-size: .9rem; margin: 20px 0; }
+.toc { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 4px 18px; margin-bottom: 32px; }
+.toc summary { padding: 10px 0; font-weight: 600; cursor: pointer; }
+.toc ol { list-style: none; margin: 0 0 10px; padding: 0; } .toc a { display: block; padding: 6px 0; text-decoration: none; }
+.toc .l2 { font-weight: 600; } .toc .l3 { padding-left: 1.2em; font-size: .95rem; }
+.book article { font: 1.125rem/1.75 Georgia, "Iowan Old Style", "Times New Roman", serif; hyphens: auto; }
+main.book article p, .book article li { color: var(--text); margin: 0 0 1.1em; overflow-wrap: break-word; }
+main.book article h2 { font: 600 1.7rem/1.25 Georgia, serif; margin: 2.4em 0 .8em; hyphens: manual; }
+.book article h3 { font: 600 1.3rem/1.3 Georgia, serif; margin: 2em 0 .6em; hyphens: manual; }
+.book article h4, .book article h5 { font: 600 1.1rem/1.35 Georgia, serif; margin: 1.8em 0 .5em; hyphens: manual; }
+.book article > h2:first-child { margin-top: 1em; }
+.book article ul { padding-left: 1.2em; }
+.book .table { overflow-x: auto; margin: 1.6em 0; }
+.book table { width: 100%; border-collapse: collapse; font: .95rem/1.5 system-ui, sans-serif; hyphens: manual; }
+.book th, .book td { padding: 10px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+.book th { background: var(--card); }
+main:not(.home).book + footer { max-width: 700px; }
