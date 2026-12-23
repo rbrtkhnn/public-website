@@ -20,10 +20,18 @@ for (const g of [fool, promo, castle]) {
   for (let i = 1; i < t.length; i++) assert.ok(!C.decode(t.slice(0, i)) || i < 1, "cut at " + i);  // a cut link is noticed
   assert.equal(C.decode("A" + t.slice(1)), null);
 }
-assert.deepEqual(C.decode("").moves, []); assert.equal(C.decode("AA"), null); assert.equal(C.decode("%%%%"), null);
+assert.deepEqual(C.decode("").moves, []); assert.equal(C.decode("AA"), null); assert.equal(C.decode("AAAAAA"), null); assert.equal(C.decode("%%%%"), null);
 assert.equal(C.decode(C.encode([...fool.moves, { from: 48, to: 40, promo: "" }])), null);  // nothing after mate
 assert.equal(C.result(game("Nf3 Nf6 Ng1 Ng8 Nf3 Nf6 Ng1 Ng8").positions), "repetition");
 const at = fen => C.result([C.fromFen(fen)]);
 assert.deepEqual(["7k/5Q2/6K1/8/8/8/8/8 b - - 0 1", "7k/8/6K1/8/8/8/8/6N1 w - - 0 1", "7k/8/6K1/8/8/8/8/6R1 w - - 100 90", "7k/8/6K1/8/8/8/6B1/6N1 w - - 0 1", "5b1k/8/6K1/8/8/8/8/B7 w - - 0 1"].map(at),
   ["stalemate", "material", "fifty", "", "material"]);
+{ // random games there and back; every cut is noticed, and a very long link opens quickly
+  let seed = 7; const pick = n => (seed = (seed * 48271) % 2147483647) % n;
+  for (let g = 0; g < 12; g++) {
+    const ms = [], ps = [C.start()];
+    while (!C.result(ps) && ms.length < 300) { const l = C.moves(ps.at(-1)), m = l[pick(l.length)]; ms.push(m); ps.push(C.play(ps.at(-1), m)); }
+    const t = C.encode(ms); assert.deepEqual(C.decode(t).positions, ps); for (let i = 1; i < t.length; i++) assert.equal(C.decode(t.slice(0, i)), null);
+  }
+}
 console.log("chess ok");

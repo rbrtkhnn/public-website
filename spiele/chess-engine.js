@@ -67,17 +67,17 @@ const Chess = (() => {
     if (!left.length || (left.length === 1 && "NB".includes(left[0][0])) || (left.every(([c]) => c === "B") && new Set(left.map(x => x[1])).size === 1)) return "material";
     if (p.half >= 100) return "fifty";
     const now = key(p);
-    return positions.filter(q => key(q) === now).length >= 3 ? "repetition" : "";
+    return positions.slice(-p.half - 1).filter(q => key(q) === now).length >= 3 ? "repetition" : "";
   }
 
-  // The game as text: two characters per move (from, to), one more for a promotion, then two letters that catch a cut link.
+  // The game as text: two characters per move (from, to), one more for a promotion, then four letters that catch a cut link.
   const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-  const sum = t => { let h = 7; for (const c of t) h = (h * 31 + c.charCodeAt(0)) % 2704; return ABC[Math.floor(h / 52)] + ABC[h % 52]; };
+  const sum = t => { let h = 7; for (const c of t) h = (h * 131 + c.charCodeAt(0)) % 7311616; return [140608, 2704, 52, 1].map(n => ABC[Math.floor(h / n) % 52]).join(""); };
   const encode = ms => { const t = ms.map(m => ABC[m.from] + ABC[m.to] + m.promo).join(""); return t && t + sum(t); };
   // -> {moves, positions}, or null if it is cut, changed or not a legal game
   function decode(text) {
-    const t = text.slice(0, -2), game = { moves: [], positions: [start()] };
-    if (text && (text.length < 4 || sum(t) !== text.slice(-2))) return null;
+    const t = text.slice(0, -4), game = { moves: [], positions: [start()] };
+    if (text && (text.length < 6 || sum(t) !== text.slice(-4))) return null;
     for (let i = 0; i < t.length;) {
       const p = game.positions.at(-1), from = ABC.indexOf(t[i]), to = ABC.indexOf(t[i + 1] ?? "?"); i += 2;
       const fits = moves(p).filter(m => m.from === from && m.to === to), promo = fits.length > 1 ? t[i++] : "", m = fits.find(m => m.promo === promo);
