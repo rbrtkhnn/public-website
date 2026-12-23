@@ -8,7 +8,7 @@
   const color = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
   function resize() {
-    cell = Math.floor(canvas.parentElement.clientWidth / COLS);
+    cell = canvas.parentElement.clientWidth / COLS;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.style.width = cell * COLS + "px"; canvas.style.height = cell * ROWS + "px";
     canvas.width = cell * COLS * dpr; canvas.height = cell * ROWS * dpr;
@@ -19,7 +19,10 @@
   function draw() {
     ctx.fillStyle = color("--card"); ctx.fillRect(0, 0, cell * COLS, cell * ROWS);
     ctx.fillStyle = color("--accent");
-    for (let i = 0; i < grid.length; i++) if (grid[i]) ctx.fillRect((i % COLS) * cell + 1, Math.floor(i / COLS) * cell + 1, cell - 2, cell - 2);
+    for (let i = 0; i < grid.length; i++) if (grid[i]) {
+      const x = i % COLS, y = Math.floor(i / COLS), left = Math.round(x * cell), top = Math.round(y * cell); // whole pixels, so cells stay sharp
+      ctx.fillRect(left + 1, top + 1, Math.round((x + 1) * cell) - left - 2, Math.round((y + 1) * cell) - top - 2);
+    }
     $("gen").textContent = gen;
     $("alive").textContent = grid.reduce((a, b) => a + b, 0);
   }
