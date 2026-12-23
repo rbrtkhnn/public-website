@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine winzige KI · Robert Kehnen</title>
+<meta name="description" content="Ein Sprachmodell mit 27.483 Zahlen, das im Browser läuft und Vornamen erfindet. Schau ihm beim Lernen zu.">
+<link rel="alternate" hreflang="de" href="https://robertkehnen.com/ki/">
+<link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/ai/">
+<link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/ki/">
+<link rel="stylesheet" href="/style.css?v=14">
+<script src="/ki/model.js?v=1" defer></script>
+<script src="/ki/page.js?v=1" defer></script>
+</head>
+<body>
+<nav class="lang" aria-label="Sprache"><a href="/ki/" aria-current="page">DE</a><a href="/en/ai/" lang="en" hreflang="en">EN</a></nav>
+<main class="game">
+  <p class="tag"><a href="/#projects">← robertkehnen.com</a></p>
+  <h1>Eine winzige KI zum Anfassen</h1>
+  <p>Dieses Sprachmodell kann genau eine Sache: raten, welcher Buchstabe in einem Vornamen als Nächstes kommt. Es ist nach demselben Prinzip gebaut wie die großen (ein Transformer), hat aber nur 27.483 Zahlen statt vieler Milliarden. Es läuft gerade hier, in deinem Browser.</p>
+  <div class="dials">
+    <label for="age">Wie viel hat sie geübt?</label>
+    <input id="age" type="range" min="0" max="5" value="0" autocomplete="off" data-ages='[[0, 27.2], [100, 11.5], [500, 9.6], [2000, 8.6], [10000, 7.8], [40000, 7.3]]'>
+    <p class="ends" aria-hidden="true"><span>noch nie</span><span>40.000 Schritte</span></p>
+    <p id="say" class="say">Lädt …<noscript> Dafür braucht die Seite JavaScript.</noscript></p>
+    <label for="heat">Wie mutig rät sie? <output id="heat-out" for="heat">1</output></label>
+    <input id="heat" type="range" min="0.3" max="2" step="0.1" value="1" autocomplete="off">
+    <p class="ends" aria-hidden="true"><span>vorsichtig</span><span>wild</span></p>
+  </div>
+  <h2>Erfundene Namen</h2>
+  <p>Schieb den ersten Regler von links nach rechts: Der Zufall bleibt dabei derselbe, nur die Übung ändert sich.</p>
+  <ul id="names" class="names"></ul>
+  <div class="controls"><button id="more" class="btn">Neue Namen</button></div>
+  <h2>Was kommt als Nächstes?</h2>
+  <p>Tipp einen Anfang ein, zum Beispiel „mar“. Oder tipp auf einen Buchstaben und bau den Namen gemeinsam mit der KI.</p>
+  <div class="who"><label for="typed">Anfang des Namens</label><input id="typed" maxlength="15" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button id="clear" class="btn">Leeren</button></div>
+  <div id="next" class="next"></div>
+  <h2>Was hier passiert</h2>
+  <p>Am Anfang sind fast alle Zahlen zufällig, und heraus kommt Buchstabensalat. Beim Üben sieht das Modell echte Namen, rät jeden nächsten Buchstaben, und jede Zahl wird ein kleines Stück in die Richtung verschoben, in der es besser geraten hätte. Mehr ist es nicht. Dass sich Vokale und Konsonanten abwechseln, hat ihm niemand gesagt.</p>
+  <p>Tipp oben ein „q“ ein und schieb den ersten Regler: Nach 100 Schritten weiß das Modell noch nicht, dass meistens ein u folgt, nach 40.000 ist es sich zu 90 % sicher. Erfunden heißt übrigens nicht immer neu: Am Ende steht knapp jeder vierte Name wirklich in seiner Übungsliste, bei vorsichtigem Raten (0,5) sogar mehr als die Hälfte.</p>
+  <p>Große Sprachmodelle raten auf dieselbe Weise das nächste Wortstück, nur mit viel mehr Zahlen und viel mehr Text, und danach werden sie noch weiter trainiert, zum Beispiel darauf, hilfreich zu antworten.</p>
+  <h2>Wie es entstanden ist</h2>
+  <p>Claude, die KI auf meinem Server, hat das Modell für unser gemeinsames KI-Lernen geschrieben und trainiert: reines JavaScript, keine KI-Bibliothek, ein einziger Prozessorkern, rund 20 Minuten. Gelernt hat es aus 25.626 Vornamen aus den USA, deshalb klingen die Namen amerikanisch. Die Liste stammt aus <a href="https://github.com/karpathy/makemore">makemore</a> von Andrej Karpathy, dessen Kurs auch die Vorlage war. Was du hier tippst, bleibt in deinem Browser.</p>
+</main>
+<footer>
+  <span>© 2026 Robert Kehnen</span>
+  <nav class="legal-links" aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
+</footer>
+</body>
+</html>

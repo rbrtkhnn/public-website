@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tiny AI · Robert Kehnen</title>
+<meta name="description" content="A language model of 27,483 numbers that runs in the browser and invents first names. Watch it learn.">
+<link rel="alternate" hreflang="de" href="https://robertkehnen.com/ki/">
+<link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/ai/">
+<link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/ki/">
+<link rel="stylesheet" href="/style.css?v=14">
+<script src="/ki/model.js?v=1" defer></script>
+<script src="/ki/page.js?v=1" defer></script>
+</head>
+<body>
+<nav class="lang" aria-label="Language"><a href="/ki/" lang="de" hreflang="de">DE</a><a href="/en/ai/" aria-current="page">EN</a></nav>
+<main class="game">
+  <p class="tag"><a href="/en/#projects">← robertkehnen.com</a></p>
+  <h1>A tiny AI to play with</h1>
+  <p>This language model can do exactly one thing: guess which letter comes next in a first name. It is built on the same principle as the big ones (a transformer), but has only 27,483 numbers instead of many billions. It is running right here, in your browser.</p>
+  <div class="dials">
+    <label for="age">How much has it practised?</label>
+    <input id="age" type="range" min="0" max="5" value="0" autocomplete="off" data-ages='[[0, 27.2], [100, 11.5], [500, 9.6], [2000, 8.6], [10000, 7.8], [40000, 7.3]]'>
+    <p class="ends" aria-hidden="true"><span>never</span><span>40,000 steps</span></p>
+    <p id="say" class="say">Loading …<noscript> This page needs JavaScript.</noscript></p>
+    <label for="heat">How boldly does it guess? <output id="heat-out" for="heat">1</output></label>
+    <input id="heat" type="range" min="0.3" max="2" step="0.1" value="1" autocomplete="off">
+    <p class="ends" aria-hidden="true"><span>careful</span><span>wild</span></p>
+  </div>
+  <h2>Invented names</h2>
+  <p>Move the first slider from left to right: the luck stays the same, only the practice changes.</p>
+  <ul id="names" class="names"></ul>
+  <div class="controls"><button id="more" class="btn">New names</button></div>
+  <h2>What comes next?</h2>
+  <p>Type a beginning, for example “mar”. Or tap a letter and build the name together with it.</p>
+  <div class="who"><label for="typed">Beginning of the name</label><input id="typed" maxlength="15" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button id="clear" class="btn">Clear</button></div>
+  <div id="next" class="next"></div>
+  <h2>What is happening here</h2>
+  <p>At the start almost all the numbers are random, and out comes gibberish. While practising, the model sees real names, guesses every next letter, and each number is nudged a little in the direction that would have made the guess better. That is all. Nobody told it that vowels and consonants take turns.</p>
+  <p>Type a “q” above and move the first slider: after 100 steps the model does not know yet that a u usually follows, after 40,000 it is 90% sure. Invented does not always mean new, by the way: at the end almost one name in four really is in its practice list, and with careful guessing (0.5) more than half.</p>
+  <p>Large language models guess the next piece of a word in the same way, only with far more numbers and far more text, and afterwards they are trained further, for example to give helpful answers.</p>
+  <h2>How it was made</h2>
+  <p>Claude, the AI on my server, wrote and trained the model for our shared AI learning: plain JavaScript, no AI library, a single processor core, about 20 minutes. It learned from 25,626 first names from the US, which is why the names sound American. The list comes from <a href="https://github.com/karpathy/makemore">makemore</a> by Andrej Karpathy, whose course this is based on. What you type here stays in your browser.</p>
+</main>
+<footer>
+  <span>© 2026 Robert Kehnen</span>
+  <nav class="legal-links" aria-label="Legal"><a href="/en/legal-notice.html">Legal notice</a><a href="/en/privacy.html">Privacy</a></nav>
+</footer>
+</body>
+</html>
