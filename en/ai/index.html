@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="de" href="https://robertkehnen.com/ki/">
 <link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/ai/">
 <link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/ki/">
-<link rel="stylesheet" href="/style.css?v=15">
+<link rel="stylesheet" href="/style.css?v=16">
 <script src="/ki/model.js?v=1" defer></script>
 <script src="/ki/page.js?v=1" defer></script>
 </head>
@@ -37,7 +37,7 @@
   <div id="next" class="next"></div>
   <h2>What is happening here</h2>
   <p>At the start almost all the numbers are random, and out comes gibberish. While practising, the model sees real names, guesses every next letter, and each number is nudged a little in the direction that would have made the guess better. That is all. Nobody told it that vowels and consonants take turns.</p>
-  <p>Type a “q” above and move the first slider: after 100 steps the model does not know yet that a u usually follows, after 40,000 it is 90% sure. Invented does not always mean new, by the way: at the end almost one name in four really is in its practice list, and with careful guessing (0.5) more than half.</p>
+  <p>Type a “q” above and move the first slider: after 100 steps the model does not know yet that a u usually follows, after 40,000 it is 90% sure (second slider at 1). Invented does not always mean new, by the way: at the end almost one name in four really is in its practice list, and with careful guessing (0.5) more than half.</p>
   <p>Large language models guess the next piece of a word in the same way, only with far more numbers and far more text, and afterwards they are trained further, for example to give helpful answers.</p>
   <h2>How it was made</h2>
   <p>Claude, the AI on my server, wrote and trained the model for our shared AI learning: plain JavaScript, no AI library, a single processor core, about 20 minutes. It learned from 25,626 first names from the US, which is why the names sound American. The list comes from <a href="https://github.com/karpathy/makemore">makemore</a> by Andrej Karpathy, whose course this is based on. What you type here stays in your browser.</p>

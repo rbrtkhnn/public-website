@@ -262,3 +262,17 @@ main.game .dials .say { min-height: 0; margin: 10px 0 22px; }
 .chance:disabled { border-color: var(--line); cursor: default; }
 .chance i { height: 10px; border-radius: 5px; background: linear-gradient(var(--accent), var(--accent)) 0 / calc(100% * var(--p)) 100% no-repeat var(--bg2); }
 .chance span { font: .85rem var(--mono); text-align: right; color: var(--muted); }
+
+/* Haku scene (spiele/haku.html) */
+.haku canvas { display: block; width: 100%; aspect-ratio: 2; max-height: 42vh; margin: 24px 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); }
+.haku canvas.active { touch-action: none; cursor: pointer; -webkit-user-select: none; user-select: none; }
+main.game.haku .say { min-height: 5.5em; }
+main.game.haku .say p { margin: 0 0 8px; color: var(--text); }
+.haku #hold[hidden] { display: none; }
+.haku #hold { min-width: 9em; min-height: 56px; justify-content: center; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.haku .controls .btn { min-height: 48px; padding: 12px 20px; font: 600 .9rem system-ui, sans-serif; }
+.haku #sound[hidden] { display: none; }
+.haku #sound { margin-left: auto; }
+.haku a.quiet { background: none; color: var(--accent); border: 1px solid var(--line); }
+@media (max-width: 600px) { .haku canvas { aspect-ratio: 4 / 3; } main.game.haku .say { min-height: 7.5em; } }
+@media (max-height: 760px) { main.game.haku { padding-top: 28px; } .haku canvas { margin-top: 12px; } }

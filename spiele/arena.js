@@ -40,7 +40,9 @@
   }
   $("clear").addEventListener("click", () => { if (confirm(T.clear)) { try { localStorage.removeItem(KEY); } catch {} list(); } });
 
+  addEventListener("beforeunload", e => { if (g && g.phase !== "over" && g.score) e.preventDefault(); });  // a reload or a back gesture would end the run without a word
   // --- panels ---
+  panel.addEventListener("keydown", e => { if (e.repeat && e.key === "Enter") e.preventDefault(); });  // focus moves on after a press: a held Enter must not press the next button too
   function show(title, ...kids) {
     const h = el("h2", { textContent: title, tabIndex: -1 });
     panel.replaceChildren(...(title ? [h] : []), ...kids); panel.hidden = false; panel.scrollTop = 0; if (title) h.focus({ preventScroll: true });

@@ -3,14 +3,14 @@
   const C = Chess, $ = id => document.getElementById(id), de = document.documentElement.lang === "de";
   const T = de ? {
     pieces: { P: "Bauer", N: "Springer", B: "Läufer", R: "Turm", Q: "Dame", K: "König" }, colour: ["Schwarz", "Weiß"], piece: (p, white) => (white ? "weiß" : "schwarz") + (p === "Q" ? "e " : "er ") + T.pieces[p], letters: { N: "S", B: "L", R: "T", Q: "D", K: "K" },
-    first: "Weiß beginnt. Mach den ersten Zug und schick deinem Freund den Link.", turn: (c, last, check) => `${c} ist am Zug, das bist du. Zuletzt: ${last}.${check ? " Schach!" : ""}`,
+    first: "Weiß beginnt. Mach den ersten Zug und schick deinem Freund den Link.", turn: (c, last, check) => `${c} ist am Zug, das bist du. Zuletzt: ${last}.${check ? " Schach!" : ""} Kam der Zug von dir, warte auf den Link deines Freundes.`,
     sent: m => `Dein Zug: ${m}. Schick den Link weiter, dein Freund sieht das Brett dann von seiner Seite.`, promo: "Umwandeln in:",
     broken: "Dieser Link ist abgeschnitten oder verändert. Lass ihn dir noch einmal schicken.", copied: "Link kopiert", copy: "Link kopieren", share: "Link teilen", manual: "Bitte von Hand kopieren",
     mate: c => `Schachmatt, ${c} gewinnt.`, draw: { stalemate: "Remis: Patt.", material: "Remis: Mit diesen Figuren ist kein Matt möglich.", repetition: "Remis: dreimal dieselbe Stellung.", fifty: "Remis: 50 Züge ohne Schlagen und ohne Bauernzug." },
     sendEnd: " Schick den Link, damit dein Freund es auch sieht.", empty: "leer", target: "möglich",
   } : {
     pieces: { P: "pawn", N: "knight", B: "bishop", R: "rook", Q: "queen", K: "king" }, colour: ["Black", "White"], piece: (p, white) => (white ? "white " : "black ") + T.pieces[p], letters: {},
-    first: "White starts. Make the first move and send the link to your friend.", turn: (c, last, check) => `${c} to move, that's you. Last move: ${last}.${check ? " Check!" : ""}`,
+    first: "White starts. Make the first move and send the link to your friend.", turn: (c, last, check) => `${c} to move, that's you. Last move: ${last}.${check ? " Check!" : ""} If that move was yours, wait for your friend's link.`,
     sent: m => `Your move: ${m}. Send the link on; your friend sees the board from the other side.`, promo: "Promote to:",
     broken: "This link is cut off or changed. Ask for it again.", copied: "Link copied", copy: "Copy link", share: "Share link", manual: "Please copy it by hand",
     mate: c => `Checkmate, ${c} wins.`, draw: { stalemate: "Draw: stalemate.", material: "Draw: no mate is possible with these pieces.", repetition: "Draw: the same position three times.", fifty: "Draw: 50 moves without a capture or a pawn move." },
