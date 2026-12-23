@@ -228,7 +228,7 @@
   async function story() {
     hum = glow = 1; dogs = 0;
     await stone(); await animal(); await bridge(); await roof();
-    const again = press(T.again); $("go").append(el("a", { className: "btn quiet", href: "/books/the-tale-of-haku.html", textContent: T.read })); await again; story();
+    const again = press(T.again); $("go").append(el("a", { href: "/books/the-tale-of-haku.html", textContent: T.read })); await again; story();
   }
   new ResizeObserver(resize).observe(canvas); paint(); matchMedia("(prefers-color-scheme: light)").addEventListener("change", paint);
   $("sound").textContent = T.soundOn; resize(); requestAnimationFrame(frame); press(T.start).then(story);
