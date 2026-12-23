@@ -146,6 +146,7 @@ footer { align-items: baseline; }
 .legal-links a:hover { color: var(--accent); text-decoration: underline; }
 main.legal h1 { hyphens: auto; overflow-wrap: anywhere; }
 main.legal p, main.legal address { font-size: 1rem; font-style: normal; color: var(--muted); overflow-wrap: break-word; }
+main.legal .tag { font-size: .78rem; }
 main.legal .note { font-size: .9rem; margin-top: 32px; }
 main.legal .box-note { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 14px 18px; }
 main.legal .box-note strong { color: var(--text); }
