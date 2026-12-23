@@ -59,7 +59,7 @@
   $("random").addEventListener("click", () => { grid = grid.map(() => Math.random() < .25 ? 1 : 0); gen = 0; draw(); });
   $("clear").addEventListener("click", () => { setRunning(false); grid.fill(0); gen = 0; draw(); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
-  addEventListener("resize", resize);
+  new ResizeObserver(resize).observe(canvas.parentElement); // also when a scrollbar takes width
 
   // Start pattern: a glider and an R-pentomino, so pressing Start shows motion at once.
   for (const [x, y] of [[1,0],[2,1],[0,2],[1,2],[2,2]]) grid[(y + 2) * COLS + x + 3] = 1;
