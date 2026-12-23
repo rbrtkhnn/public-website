@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess by link · Robert Kehnen</title>
+<meta name="description" content="Chess against a friend without an account: make a move, send the link.">
+<link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/schach.html">
+<link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/chess.html">
+<link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/spiele/schach.html">
+<link rel="stylesheet" href="/style.css?v=12">
+<script src="/spiele/chess-engine.js" defer></script>
+<script src="/spiele/chess.js" defer></script>
+</head>
+<body>
+<nav class="lang" aria-label="Language"><a href="/spiele/schach.html" lang="de" hreflang="de">DE</a><a href="/en/games/chess.html" aria-current="page">EN</a></nav>
+<main class="game">
+  <p class="tag"><a href="/en/games/">← Games</a></p>
+  <h1>Chess by link</h1>
+  <p>You move and send the link, your friend moves and sends it back. No account, no app.</p>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="p-p" viewBox="0 0 45 45"><circle cx="22.5" cy="13.5" r="5.5"/><path d="M17.5 20.5h10l3.5 13.5h-17z"/><path d="M11.5 34h22v5h-22z"/></symbol>
+  <symbol id="p-r" viewBox="0 0 45 45"><path d="M11.5 8.5h5v4h3.5v-4h5v4h3.5v-4h5v9.5l-3.5 3v13h-15v-13l-3.5-3z"/><path d="M9.5 34h26v5h-26z"/></symbol>
+  <symbol id="p-n" viewBox="0 0 45 45"><path d="M14 34c0-8 8.5-9.5 8.5-15.5l-5.5 4-4.5.5-2.5-4 7-9.5 1-5 4.5 3.5c8 1 11.5 8.5 11.5 16v10z"/><path d="M10.5 34h25v5h-25z"/><circle cx="20" cy="13.5" r=".8"/></symbol>
+  <symbol id="p-b" viewBox="0 0 45 45"><circle cx="22.5" cy="7.5" r="2.5"/><path d="M22.5 10c6 4 8.5 9 8.5 13.5 0 4-3 6.5-3 10.5h-11c0-4-3-6.5-3-10.5 0-4.5 2.5-9.5 8.5-13.5z"/><path d="M10.5 34h24v5h-24z"/><path d="M22.5 17v8m-4-4h8"/></symbol>
+  <symbol id="p-q" viewBox="0 0 45 45"><path d="M8 14l5.5 20h18l5.5-20-8 8-6.5-13-6.5 13z"/><circle cx="8" cy="12.5" r="2.3"/><circle cx="22.5" cy="7.5" r="2.3"/><circle cx="37" cy="12.5" r="2.3"/><path d="M10.5 34h24v5h-24z"/></symbol>
+  <symbol id="p-k" viewBox="0 0 45 45"><path d="M21 4.5h3v3h3v3h-3v5h-3v-5h-3v-3h3z"/><path d="M22.5 17.5c3-5 13.5-5 13.5 2.5 0 5.5-5 8-6 14h-15c-1-6-6-8.5-6-14 0-7.5 10.5-7.5 13.5-2.5z"/><path d="M10.5 34h24v5h-24z"/></symbol>
+</svg>
+<template id="figure"><svg class="figure" aria-hidden="true"><use/></svg></template>
+  <div class="chess-table">
+    <div id="chess" class="chess" role="group" aria-label="Chess board"></div>
+    <div class="chess-side">
+      <p id="say" class="say" aria-live="polite"></p>
+      <div id="promo" class="promo"></div>
+      <div id="send" hidden>
+        <input id="link" readonly aria-label="Link">
+        <div class="controls"><button id="share" class="btn">Link</button><button id="undo">Take back</button></div>
+      </div>
+      <div id="moves" class="moves" role="group" aria-label="Moves" tabindex="0" hidden></div>
+      <div class="controls"><button id="new">New game</button></div>
+    </div>
+  </div>
+  <p>The whole game is in the link itself, after the #. Browsers don't send that part to the server, and nothing is stored: keep the last link while you play.</p>
+</main>
+<footer>
+  <span>© 2026 Robert Kehnen</span>
+  <nav class="legal-links" aria-label="Legal"><a href="/en/legal-notice.html">Legal notice</a><a href="/en/privacy.html">Privacy</a></nav>
+</footer>
+</body>
+</html>
