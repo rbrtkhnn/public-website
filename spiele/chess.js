@@ -83,6 +83,7 @@
     const i = view ? focus : 63 - focus, x = Math.max(0, Math.min(7, i % 8 + dx)), y = Math.max(0, Math.min(7, (i >> 3) + dy));
     focus = view ? y * 8 + x : 63 - y * 8 - x; draw();
   };
+  $("promo").onkeydown = e => { if (e.key === "Escape") { picked = promo = null; draw(true); } };
   $("share").onclick = async () => {
     const say = t => { $("share").textContent = t; };
     try {
