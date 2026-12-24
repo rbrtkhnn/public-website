@@ -5,7 +5,12 @@
   const system = () => device.matches ? "dark" : "light";
   let choice = null;
   const read = () => { try { const t = localStorage.getItem("theme"); choice = t === "dark" || t === "light" ? t : null; } catch {} };
-  const show = () => { root.dataset.theme = choice ?? system(); dispatchEvent(new Event("theme")); };  // the games repaint on "theme"
+  const bar = document.head.appendChild(Object.assign(document.createElement("meta"), { name: "theme-color" }));  // the phone browser's own bar
+  const show = () => {
+    root.dataset.theme = choice ?? system();
+    bar.content = root.dataset.theme === "dark" ? "#000" : "#fff";  // --bg in style.css
+    dispatchEvent(new Event("theme"));  // the games repaint on it
+  };
   read(); show();
   device.addEventListener("change", show);
   addEventListener("storage", () => { read(); show(); });                       // another tab
