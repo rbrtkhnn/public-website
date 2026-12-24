@@ -18,7 +18,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .tool { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 600 .95rem/1 system-ui, sans-serif; text-decoration: none; cursor: pointer; }
 #burger { margin-right: -10px; }  /* the icon, not its tap area, ends on the text edge */
 #theme { display: none; } [data-theme] #theme { display: grid; }  /* no script, no switch */
-[data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
+[data-theme="light"] .moon, [data-theme="dark"] .sun { display: none; }  /* the icon shows the mode that is on */
 #menu { color: var(--text); }
 #menu a { text-decoration: none; }
 #menu a[aria-current] { font-weight: 600; box-shadow: inset 0 -3px var(--green); }
