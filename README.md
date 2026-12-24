@@ -3,7 +3,7 @@
 https://robertkehnen.com, served by GitHub Pages from `main` (root). Plain HTML, CSS and JavaScript, no framework, no external resources, no cookies.
 
 - Pages hold only their title, description and `<main>`; `tools/frame.py` puts the same head links, header and footer into all of them and versions scripts and styles by content. Run it after every change (`--check` before a push). New page: one line in its list.
-- `style.css` (one palette for light, one for dark), `theme.js` (the switch; stores only a choice that differs from the device)
+- `style.css` (one palette for light, one for dark; one set of sizes, checked by `tools/test_style.py`), `theme.js` (the switch; stores only a choice that differs from the device)
 - `icon.svg`, `favicon.ico`, `apple-touch-icon.png`: the same white ring on black; `icons.svg`: 3 Lucide icons (licence inside) and the ring
 - `spiele/` (English: `en/games/`): one page per game; `schach.html` = chess by link (`chess-engine.js` rules + link format, `chess.js` page, self-check `node tools/test_chess.js`); Game of Life and reaction test: `node tools/test_life.js`, `node tools/test_reaction.js`
 - `spiele/arena.html`: wave game (`arena-engine.js` rules, `arena.js` page; top ten in localStorage, named in the privacy policy; self-check with playing bots: `node tools/test_arena.js`)
