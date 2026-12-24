@@ -72,7 +72,7 @@
     $("send").hidden = !sent; $("link").value = sent ? location.href : ""; $("share").textContent = navigator.share ? T.share : T.copy;
     $("moves").replaceChildren(...sans.flatMap((t, i) => (i % 2 ? [el("span", { textContent: t })] : [el("b", { textContent: i / 2 + 1 + "." }), el("span", { textContent: t })])));
     $("moves").hidden = !sans.length; $("moves").scrollTop = 1e6;
-    for (const a of document.querySelectorAll(".lang a:not([aria-current])")) a.hash = location.hash + (sent ? "~" : "");  // the other language keeps the game
+    for (const a of document.querySelectorAll(".tool[hreflang]")) a.hash = location.hash + (sent ? "~" : "");  // the other language keeps the game
   }
 
   $("chess").onkeydown = e => {

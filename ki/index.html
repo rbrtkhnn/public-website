@@ -8,14 +8,24 @@
 <link rel="alternate" hreflang="de" href="https://robertkehnen.com/ki/">
 <link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/ai/">
 <link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/ki/">
-<link rel="stylesheet" href="/style.css?v=18">
-<script src="/ki/model.js?v=1" defer></script>
-<script src="/ki/page.js?v=1" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=98858b7e">
+<script src="/theme.js?v=bd754786"></script>
+<script src="/ki/model.js?v=8ee7b65c" defer></script>
+<script src="/ki/page.js?v=116f3ef4" defer></script>
 </head>
 <body>
-<nav class="lang" aria-label="Sprache"><a href="/ki/" aria-current="page">DE</a><a href="/en/ai/" lang="en" hreflang="en">EN</a></nav>
-<main class="game">
-  <p class="tag"><a href="/#projects">← robertkehnen.com</a></p>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top">
+  <a class="home" href="/"><svg class="icon ring" aria-hidden="true"><use href="/icons.svg?v=41ef8528#ring"/></svg>Robert Kehnen</a>
+  <nav id="menu" popover aria-label="Menü"><a href="/ueber-mich/">Über mich</a><a href="/projekte/" aria-current="true">Projekte</a><a href="/buecher/">Bücher</a><a href="/spiele/">Spiele</a><a href="/kontakt/">Kontakt</a></nav>
+  <a class="tool" href="/en/ai/" lang="en" hreflang="en" aria-label="English">EN</a>
+  <button class="tool" id="theme" type="button" aria-label="Hell oder dunkel"><svg class="icon sun" aria-hidden="true"><use href="/icons.svg?v=41ef8528#sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="/icons.svg?v=41ef8528#moon"/></svg></button>
+  <button class="tool" id="burger" type="button" popovertarget="menu" aria-label="Menü"><svg class="icon menu" aria-hidden="true"><use href="/icons.svg?v=41ef8528#menu"/></svg></button>
+</header>
+<main id="main" class="game">
   <h1>Eine winzige KI zum Anfassen</h1>
   <p>Dieses Sprachmodell kann genau eine Sache: raten, welcher Buchstabe in einem Vornamen als Nächstes kommt. Es ist nach demselben Prinzip gebaut wie die großen (ein Transformer), hat aber nur 27.483 Zahlen statt vieler Milliarden. Es läuft gerade hier, in deinem Browser.</p>
   <div class="dials">
@@ -39,12 +49,12 @@
   <p>Am Anfang sind fast alle Zahlen zufällig, und heraus kommt Buchstabensalat. Beim Üben sieht das Modell echte Namen, rät jeden nächsten Buchstaben, und jede Zahl wird ein kleines Stück in die Richtung verschoben, in der es besser geraten hätte. Mehr ist es nicht. Dass sich Vokale und Konsonanten abwechseln, hat ihm niemand gesagt.</p>
   <p>Tipp oben ein „q“ ein und schieb den ersten Regler: Nach 100 Schritten weiß das Modell noch nicht, dass meistens ein u folgt, nach 40.000 ist es sich zu 90 % sicher (zweiter Regler auf 1). Erfunden heißt übrigens nicht immer neu: Am Ende steht knapp jeder vierte Name wirklich in seiner Übungsliste, bei vorsichtigem Raten (0,5) sogar mehr als die Hälfte.</p>
   <p>Große Sprachmodelle raten auf dieselbe Weise das nächste Wortstück, nur mit viel mehr Zahlen und viel mehr Text, und danach werden sie noch weiter trainiert, zum Beispiel darauf, hilfreich zu antworten.</p>
-  <h2>Wie es entstanden ist</h2>
-  <p>Claude, die KI auf meinem Server, hat das Modell für unser gemeinsames KI-Lernen geschrieben und trainiert: reines JavaScript, keine KI-Bibliothek, ein einziger Prozessorkern, rund 20 Minuten. Gelernt hat es aus 25.626 Vornamen aus den USA, deshalb klingen die Namen amerikanisch. Die Liste stammt aus <a href="https://github.com/karpathy/makemore">makemore</a> von Andrej Karpathy, dessen Kurs auch die Vorlage war. Was du hier tippst, bleibt in deinem Browser.</p>
+  <h2>Woraus es gelernt hat</h2>
+  <p>Das Modell ist reines JavaScript ohne KI-Bibliothek; das Training dauerte rund 20 Minuten auf einem einzigen Prozessorkern. Gelernt hat es aus 25.626 Vornamen aus den USA, deshalb klingen die Namen amerikanisch. Die Liste stammt aus <a href="https://github.com/karpathy/makemore">makemore</a> von Andrej Karpathy, dessen Kurs auch die Vorlage war. Was du hier tippst, bleibt in deinem Browser.</p>
 </main>
 <footer>
-  <span>© 2026 Robert Kehnen</span>
-  <nav class="legal-links" aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
+  <span>© Robert Kehnen</span>
+  <nav aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
 </footer>
 </body>
 </html>

@@ -8,14 +8,24 @@
 <link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/schach.html">
 <link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/chess.html">
 <link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/spiele/schach.html">
-<link rel="stylesheet" href="/style.css?v=18">
-<script src="/spiele/chess-engine.js?v=2" defer></script>
-<script src="/spiele/chess.js?v=3" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=98858b7e">
+<script src="/theme.js?v=bd754786"></script>
+<script src="/spiele/chess-engine.js?v=58920320" defer></script>
+<script src="/spiele/chess.js?v=931238cc" defer></script>
 </head>
 <body>
-<nav class="lang" aria-label="Sprache"><a href="/spiele/schach.html" aria-current="page">DE</a><a href="/en/games/chess.html" lang="en" hreflang="en">EN</a></nav>
-<main class="game">
-  <p class="tag"><a href="/spiele/">← Spiele</a></p>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top">
+  <a class="home" href="/"><svg class="icon ring" aria-hidden="true"><use href="/icons.svg?v=41ef8528#ring"/></svg>Robert Kehnen</a>
+  <nav id="menu" popover aria-label="Menü"><a href="/ueber-mich/">Über mich</a><a href="/projekte/">Projekte</a><a href="/buecher/">Bücher</a><a href="/spiele/" aria-current="true">Spiele</a><a href="/kontakt/">Kontakt</a></nav>
+  <a class="tool" href="/en/games/chess.html" lang="en" hreflang="en" aria-label="English">EN</a>
+  <button class="tool" id="theme" type="button" aria-label="Hell oder dunkel"><svg class="icon sun" aria-hidden="true"><use href="/icons.svg?v=41ef8528#sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="/icons.svg?v=41ef8528#moon"/></svg></button>
+  <button class="tool" id="burger" type="button" popovertarget="menu" aria-label="Menü"><svg class="icon menu" aria-hidden="true"><use href="/icons.svg?v=41ef8528#menu"/></svg></button>
+</header>
+<main id="main" class="game">
   <h1>Schach per Link</h1>
   <p>Du ziehst, schickst den Link, dein Freund zieht und schickt ihn zurück. Kein Konto, keine App.</p>
   <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -43,8 +53,8 @@
   <p>Das ganze Spiel steckt im Link selbst, hinter dem #. Diesen Teil schickt der Browser nicht an den Server, und gespeichert wird nichts: Heb den letzten Link auf, solange ihr spielt.</p>
 </main>
 <footer>
-  <span>© 2026 Robert Kehnen</span>
-  <nav class="legal-links" aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
+  <span>© Robert Kehnen</span>
+  <nav aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
 </footer>
 </body>
 </html>

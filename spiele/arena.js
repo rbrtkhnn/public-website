@@ -50,7 +50,7 @@
   const row = (...kids) => el("div", { className: "controls" }, ...kids), text = (t, c = "") => el("p", { textContent: t, className: c });
   function intro() { show("", row(button(T.start, begin, true)), text(T.how)); }
   function begin() { g = A.start(crypto.getRandomValues(new Int32Array(1))[0]); full(true); play(); }
-  function full(on) { root.classList.toggle("playing", on); document.documentElement.classList.toggle("locked", on); for (const e of document.querySelectorAll("body > nav, body > footer, main > :not(#arena)")) e.inert = on; resize(); }
+  function full(on) { root.classList.toggle("playing", on); document.documentElement.classList.toggle("locked", on); for (const e of document.querySelectorAll("body > :not(main), main > :not(#arena)")) e.inert = on; resize(); }
   function play() { panel.hidden = true; keys.clear(); stick = null; dash = false; sparks = []; running = true; last = performance.now(); rest = 0; canvas.focus({ preventScroll: true }); cancelAnimationFrame(loop); loop = requestAnimationFrame(frame); }
   function pause() { if (!running) return; running = false; show(T.paused, text(T.how), row(button(T.resume, play, true), button(T.quit, over))); }
   function shop(from) {  // from: the button just pressed, so focus and scroll stay there after a purchase
@@ -116,7 +116,7 @@
 
   // --- picture ---
   function resize() {
-    const s = getComputedStyle(document.documentElement); for (const c of ["bg", "card", "text", "muted", "line", "accent", "warn"]) colour[c] = s.getPropertyValue("--" + c).trim();
+    const s = getComputedStyle(document.documentElement); for (const c of ["bg", "soft", "text", "muted", "line", "green", "red"]) colour[c] = s.getPropertyValue("--" + c).trim();
     const dpr = Math.min(devicePixelRatio || 1, 2), box = $("stage"); size = Math.floor(Math.min(box.clientWidth, root.classList.contains("playing") ? box.clientHeight : box.clientWidth));
     canvas.width = canvas.height = size * dpr; canvas.style.width = canvas.style.height = size + "px"; ctx.setTransform(size * dpr / VIEW, 0, 0, size * dpr / VIEW, 0, 0); draw();
   }
@@ -133,27 +133,27 @@
   function draw() {
     const p = g?.p ?? { x: A.W / 2, y: A.W / 2, r: 14 }, half = VIEW / 2, C = colour;
     const cx = Math.max(half - 20, Math.min(A.W - half + 20, p.x)), cy = Math.max(half - 20, Math.min(A.W - half + 20, p.y));
-    ctx.save(); ctx.fillStyle = C.bg; ctx.fillRect(0, 0, VIEW, VIEW); ctx.translate(half - cx, half - cy);
-    ctx.fillStyle = C.card; ctx.fillRect(0, 0, A.W, A.W); ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath();
+    ctx.save(); ctx.fillStyle = C.soft; ctx.fillRect(0, 0, VIEW, VIEW); ctx.translate(half - cx, half - cy);
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, A.W, A.W); ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath();
     for (let i = 100; i < A.W; i += 100) { ctx.moveTo(i, 0); ctx.lineTo(i, A.W); ctx.moveTo(0, i); ctx.lineTo(A.W, i); } ctx.stroke();
     ctx.strokeStyle = C.muted; ctx.lineWidth = 3; ctx.strokeRect(0, 0, A.W, A.W);
     if (g) {
-      ctx.strokeStyle = C.warn; ctx.lineWidth = 3;
+      ctx.strokeStyle = C.red; ctx.lineWidth = 3;
       for (const m of g.marks) { const r = m.kind === "boss" ? 26 : 9; ctx.beginPath(); ctx.moveTo(m.x - r, m.y - r); ctx.lineTo(m.x + r, m.y + r); ctx.moveTo(m.x + r, m.y - r); ctx.lineTo(m.x - r, m.y + r); ctx.stroke(); }
-      ctx.fillStyle = C.accent; for (const c of g.coinsOut) { const r = 4 + c.n; ctx.beginPath(); ctx.moveTo(c.x, c.y - r); ctx.lineTo(c.x + r, c.y); ctx.lineTo(c.x, c.y + r); ctx.lineTo(c.x - r, c.y); ctx.fill(); }
+      ctx.fillStyle = C.muted; for (const c of g.coinsOut) { const r = 4 + c.n; ctx.beginPath(); ctx.moveTo(c.x, c.y - r); ctx.lineTo(c.x + r, c.y); ctx.lineTo(c.x, c.y + r); ctx.lineTo(c.x - r, c.y); ctx.fill(); }
       for (const e of g.enemies) {
         const a = e.kind === "shooter" ? Math.PI / 4 : e.kind === "brute" || e.kind === "boss" ? 0 : e.rush > 0 ? Math.atan2(e.uy, e.ux) : Math.atan2(p.y - e.y, p.x - e.x);
-        shape(e.kind, e.x, e.y, e.r * (e.wind > 0 ? 1.25 : 1), a); ctx.fillStyle = e.flash > 0 || e.wind > 0 ? C.text : C.warn; ctx.fill();
+        shape(e.kind, e.x, e.y, e.r * (e.wind > 0 ? 1.25 : 1), a); ctx.fillStyle = e.flash > 0 || e.wind > 0 ? C.text : C.red; ctx.fill();
         if (e.full > 40 && e.hp < e.full) { ctx.fillStyle = C.line; ctx.fillRect(e.x - e.r, e.y - e.r - 12, e.r * 2, 5); ctx.fillStyle = C.text; ctx.fillRect(e.x - e.r, e.y - e.r - 12, e.r * 2 * Math.max(0, e.hp / e.full), 5); }
       }
       ctx.strokeStyle = C.text; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath(); for (const b of g.shots) { ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - b.vx * .018, b.y - b.vy * .018); } ctx.stroke();
-      ctx.lineWidth = 2.5; ctx.fillStyle = C.warn; for (const b of g.bolts) { ctx.beginPath(); ctx.arc(b.x, b.y, 6, 0, 7); ctx.fill(); ctx.stroke(); }
+      ctx.lineWidth = 2.5; ctx.fillStyle = C.red; for (const b of g.bolts) { ctx.beginPath(); ctx.arc(b.x, b.y, 6, 0, 7); ctx.fill(); ctx.stroke(); }
       ctx.fillStyle = C.text; for (const b of A.bladesAt(g)) { ctx.beginPath(); ctx.arc(b.x, b.y, 8, 0, 7); ctx.fill(); }
-      for (const s of sparks) { ctx.globalAlpha = s.t / .3; ctx.strokeStyle = s.hurt ? C.text : C.warn; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(s.x, s.y, s.r + (.3 - s.t) * 70, 0, 7); ctx.stroke(); } ctx.globalAlpha = 1;
+      for (const s of sparks) { ctx.globalAlpha = s.t / .3; ctx.strokeStyle = s.hurt ? C.text : C.red; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(s.x, s.y, s.r + (.3 - s.t) * 70, 0, 7); ctx.stroke(); } ctx.globalAlpha = 1;
     }
     if (!g || g.phase !== "over") {
-      ctx.globalAlpha = g && g.p.safe > 0 && g.p.dash <= 0 ? .55 : 1; ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = C.text; ctx.lineWidth = 2.5; ctx.stroke();
-      if (g && g.p.rest > 0) { ctx.strokeStyle = C.accent; ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 7, -Math.PI / 2, -Math.PI / 2 + (1 - g.p.rest / 2) * 2 * Math.PI); ctx.stroke(); }  // the dash fills up again
+      ctx.globalAlpha = g && g.p.safe > 0 && g.p.dash <= 0 ? .55 : 1; ctx.fillStyle = C.green; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = C.text; ctx.lineWidth = 2.5; ctx.stroke();
+      if (g && g.p.rest > 0) { ctx.strokeStyle = C.green; ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 7, -Math.PI / 2, -Math.PI / 2 + (1 - g.p.rest / 2) * 2 * Math.PI); ctx.stroke(); }  // the dash fills up again
     }
     ctx.restore();
     hud();
@@ -169,6 +169,6 @@
     if (g.phase !== "fight") quiet = performance.now() + 400;
     if (g.phase === "shop") shop(); else if (g.phase === "over") over(); else loop = requestAnimationFrame(frame);
   }
-  addEventListener("resize", resize); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", resize);
+  addEventListener("resize", resize); addEventListener("theme", resize);
   list(); resize(); intro();
 })();

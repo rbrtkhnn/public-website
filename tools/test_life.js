@@ -14,7 +14,7 @@ const els = { life: canvas, run: el(), step: el(), random: el(), clear: el(), ge
 Object.assign(els.run.dataset, { start: "Start", pause: "Pause" });
 vm.runInNewContext(src, {
   document: { getElementById: id => els[id], documentElement: {} },
-  getComputedStyle: () => ({ getPropertyValue: v => (v === "--accent" ? "ACC" : "CARD") }),
+  getComputedStyle: () => ({ getPropertyValue: v => (v === "--text" ? "ACC" : "CARD") }),
   devicePixelRatio: 1, matchMedia: () => ({ addEventListener() {} }), addEventListener() {},
   ResizeObserver: class { observe() {} },
   Math, Uint8Array, setInterval: () => 1, clearInterval() {},

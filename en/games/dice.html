@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dice with a coach · Robert Kehnen</title>
+<meta name="description" content="Five dice, three throws, 13 boxes.">
+<link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/wuerfel.html">
+<link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/dice.html">
+<link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/spiele/wuerfel.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=98858b7e">
+<script src="/theme.js?v=bd754786"></script>
+<script src="/spiele/dice-engine.js?v=8d1e39f2" defer></script>
+<script src="/spiele/dice.js?v=7619dda8" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="home" href="/en/"><svg class="icon ring" aria-hidden="true"><use href="/icons.svg?v=41ef8528#ring"/></svg>Robert Kehnen</a>
+  <nav id="menu" popover aria-label="Menu"><a href="/en/about/">About me</a><a href="/en/projects/">Projects</a><a href="/en/books/">Books</a><a href="/en/games/" aria-current="true">Games</a><a href="/en/contact/">Contact</a></nav>
+  <a class="tool" href="/spiele/wuerfel.html" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
+  <button class="tool" id="theme" type="button" aria-label="Light or dark"><svg class="icon sun" aria-hidden="true"><use href="/icons.svg?v=41ef8528#sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="/icons.svg?v=41ef8528#moon"/></svg></button>
+  <button class="tool" id="burger" type="button" popovertarget="menu" aria-label="Menu"><svg class="icon menu" aria-hidden="true"><use href="/icons.svg?v=41ef8528#menu"/></svg></button>
+</header>
+<main id="main" class="game">
+  <h1>Dice with a coach</h1>
+  <p>Five dice, three throws, 13 boxes. A program has worked the whole game out: after every choice the coach tells you what it cost on average, and at the end how much was luck and how much was you. Nothing is stored.</p>
+  <div id="dice" class="dice"></div>
+  <div class="controls">
+    <button id="throw" class="btn">New game</button>
+    <span class="stats">points <b id="total">0</b> · given away <b id="lost">0.0</b></span>
+  </div>
+  <div id="coach" class="coach" aria-live="polite"></div>
+  <div id="sheet" class="sheet"></div>
+</main>
+<footer>
+  <span>© Robert Kehnen</span>
+  <nav aria-label="Legal"><a href="/en/legal-notice.html">Legal notice</a><a href="/en/privacy.html">Privacy</a></nav>
+</footer>
+</body>
+</html>

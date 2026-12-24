@@ -17,8 +17,8 @@
   }
 
   function draw() {
-    ctx.fillStyle = color("--card"); ctx.fillRect(0, 0, cell * COLS, cell * ROWS);
-    ctx.fillStyle = color("--accent");
+    ctx.fillStyle = color("--bg"); ctx.fillRect(0, 0, cell * COLS, cell * ROWS);
+    ctx.fillStyle = color("--text");
     for (let i = 0; i < grid.length; i++) if (grid[i]) {
       const x = i % COLS, y = Math.floor(i / COLS), left = Math.round(x * cell), top = Math.round(y * cell); // whole pixels, so cells stay sharp
       ctx.fillRect(left + 1, top + 1, Math.round((x + 1) * cell) - left - 2, Math.round((y + 1) * cell) - top - 2);
@@ -58,7 +58,7 @@
   $("step").addEventListener("click", () => { setRunning(false); step(); });
   $("random").addEventListener("click", () => { grid = grid.map(() => Math.random() < .25 ? 1 : 0); gen = 0; draw(); });
   $("clear").addEventListener("click", () => { setRunning(false); grid.fill(0); gen = 0; draw(); });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+  addEventListener("theme", draw);
   new ResizeObserver(resize).observe(canvas.parentElement); // also when a scrollbar takes width
 
   // Start pattern: a glider and an R-pentomino, so pressing Start shows motion at once.

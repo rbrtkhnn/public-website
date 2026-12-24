@@ -8,14 +8,24 @@
 <link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/arena.html">
 <link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/arena.html">
 <link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/spiele/arena.html">
-<link rel="stylesheet" href="/style.css?v=18">
-<script src="/spiele/arena-engine.js?v=1" defer></script>
-<script src="/spiele/arena.js?v=2" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=98858b7e">
+<script src="/theme.js?v=bd754786"></script>
+<script src="/spiele/arena-engine.js?v=901ced32" defer></script>
+<script src="/spiele/arena.js?v=149486d4" defer></script>
 </head>
 <body>
-<nav class="lang" aria-label="Language"><a href="/spiele/arena.html" lang="de" hreflang="de">DE</a><a href="/en/games/arena.html" aria-current="page">EN</a></nav>
-<main class="game">
-  <p class="tag"><a href="/en/games/">← Games</a></p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="home" href="/en/"><svg class="icon ring" aria-hidden="true"><use href="/icons.svg?v=41ef8528#ring"/></svg>Robert Kehnen</a>
+  <nav id="menu" popover aria-label="Menu"><a href="/en/about/">About me</a><a href="/en/projects/">Projects</a><a href="/en/books/">Books</a><a href="/en/games/" aria-current="true">Games</a><a href="/en/contact/">Contact</a></nav>
+  <a class="tool" href="/spiele/arena.html" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
+  <button class="tool" id="theme" type="button" aria-label="Light or dark"><svg class="icon sun" aria-hidden="true"><use href="/icons.svg?v=41ef8528#sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="/icons.svg?v=41ef8528#moon"/></svg></button>
+  <button class="tool" id="burger" type="button" popovertarget="menu" aria-label="Menu"><svg class="icon menu" aria-hidden="true"><use href="/icons.svg?v=41ef8528#menu"/></svg></button>
+</header>
+<main id="main" class="game">
   <h1>Arena</h1>
   <p>You move, the shooting happens by itself. Survive the wave, collect coins, buy gear in between. Every wave is harder than the last and there is no end. How far do you get?</p>
   <div id="arena" class="arena">
@@ -35,8 +45,8 @@
   <p>The top ten is kept only in your browser's storage, and only once you enter a name. Nobody else can see it.</p>
 </main>
 <footer>
-  <span>© 2026 Robert Kehnen</span>
-  <nav class="legal-links" aria-label="Legal"><a href="/en/legal-notice.html">Legal notice</a><a href="/en/privacy.html">Privacy</a></nav>
+  <span>© Robert Kehnen</span>
+  <nav aria-label="Legal"><a href="/en/legal-notice.html">Legal notice</a><a href="/en/privacy.html">Privacy</a></nav>
 </footer>
 </body>
 </html>

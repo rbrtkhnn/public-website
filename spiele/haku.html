@@ -8,14 +8,24 @@
 <link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/haku.html">
 <link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/haku.html">
 <link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/spiele/haku.html">
-<link rel="stylesheet" href="/style.css?v=18">
-<script src="/spiele/haku-engine.js?v=1" defer></script>
-<script src="/spiele/haku.js?v=2" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=98858b7e">
+<script src="/theme.js?v=bd754786"></script>
+<script src="/spiele/haku-engine.js?v=aca6a80c" defer></script>
+<script src="/spiele/haku.js?v=5d6f52cc" defer></script>
 </head>
 <body>
-<nav class="lang" aria-label="Sprache"><a href="/spiele/haku.html" aria-current="page">DE</a><a href="/en/games/haku.html" lang="en" hreflang="en">EN</a></nav>
-<main class="game haku">
-  <p class="tag"><a href="/spiele/">← Spiele</a></p>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top">
+  <a class="home" href="/"><svg class="icon ring" aria-hidden="true"><use href="/icons.svg?v=41ef8528#ring"/></svg>Robert Kehnen</a>
+  <nav id="menu" popover aria-label="Menü"><a href="/ueber-mich/">Über mich</a><a href="/projekte/">Projekte</a><a href="/buecher/">Bücher</a><a href="/spiele/" aria-current="true">Spiele</a><a href="/kontakt/">Kontakt</a></nav>
+  <a class="tool" href="/en/games/haku.html" lang="en" hreflang="en" aria-label="English">EN</a>
+  <button class="tool" id="theme" type="button" aria-label="Hell oder dunkel"><svg class="icon sun" aria-hidden="true"><use href="/icons.svg?v=41ef8528#sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="/icons.svg?v=41ef8528#moon"/></svg></button>
+  <button class="tool" id="burger" type="button" popovertarget="menu" aria-label="Menü"><svg class="icon menu" aria-hidden="true"><use href="/icons.svg?v=41ef8528#menu"/></svg></button>
+</header>
+<main id="main" class="game haku">
   <h1>Bell hat Angst</h1>
   <p>Eine Szene aus <a href="/books/the-tale-of-haku.html" hreflang="en">The Tale of Haku</a>, zwei bis drei Minuten. Haku kann kein Feuer machen und keinen Stein heben. Er kann nur Dinge zurückgeben.</p>
   <canvas id="scene" role="img" aria-label=""></canvas>
@@ -23,8 +33,8 @@
   <div class="controls"><button id="hold" type="button" class="btn" hidden>Halten</button><span id="go" class="controls"></span><button id="sound" type="button"></button></div>
 </main>
 <footer>
-  <span>© 2026 Robert Kehnen</span>
-  <nav class="legal-links" aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
+  <span>© Robert Kehnen</span>
+  <nav aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
 </footer>
 </body>
 </html>

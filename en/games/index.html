@@ -4,58 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games · Robert Kehnen</title>
-<meta name="description" content="Small browser games by Robert Kehnen: a scene from The Tale of Haku, chess by link, an arena, Conway's Game of Life, a reaction test and a dice game with a coach.">
+<meta name="description" content="Small browser games: chess by link, Arena, a scene from The Tale of Haku, dice with a coach, a reaction test and the Game of Life.">
 <link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/">
 <link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/">
 <link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/spiele/">
-<link rel="stylesheet" href="/style.css?v=18">
-<script src="/spiele/life.js?v=2" defer></script>
-<script src="/spiele/reaction.js" defer></script>
-<script src="/spiele/dice-engine.js" defer></script>
-<script src="/spiele/dice.js" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=98858b7e">
+<script src="/theme.js?v=bd754786"></script>
 </head>
 <body>
-<nav class="lang" aria-label="Language"><a href="/spiele/" lang="de" hreflang="de">DE</a><a href="/en/games/" aria-current="page">EN</a></nav>
-<main class="game">
-  <p class="tag"><a href="/en/#projects">← robertkehnen.com</a></p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="home" href="/en/"><svg class="icon ring" aria-hidden="true"><use href="/icons.svg?v=41ef8528#ring"/></svg>Robert Kehnen</a>
+  <nav id="menu" popover aria-label="Menu"><a href="/en/about/">About me</a><a href="/en/projects/">Projects</a><a href="/en/books/">Books</a><a href="/en/games/" aria-current="page">Games</a><a href="/en/contact/">Contact</a></nav>
+  <a class="tool" href="/spiele/" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
+  <button class="tool" id="theme" type="button" aria-label="Light or dark"><svg class="icon sun" aria-hidden="true"><use href="/icons.svg?v=41ef8528#sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="/icons.svg?v=41ef8528#moon"/></svg></button>
+  <button class="tool" id="burger" type="button" popovertarget="menu" aria-label="Menu"><svg class="icon menu" aria-hidden="true"><use href="/icons.svg?v=41ef8528#menu"/></svg></button>
+</header>
+<main id="main">
   <h1>Games</h1>
-  <h2>Bell Is Afraid</h2>
-  <p>A short scene from <a href="/books/the-tale-of-haku.html">The Tale of Haku</a>: here you don't defeat fear, you give it back.</p>
-  <p class="controls"><a class="btn" href="/en/games/haku.html">Play the scene</a></p>
-  <h2>Chess by link</h2>
-  <p>Against a friend, without an account: you move and send the link, they move and send it back. The whole game is in the link.</p>
-  <p class="controls"><a class="btn" href="/en/games/chess.html">Play chess</a></p>
-  <h2>Arena</h2>
-  <p>Survive wave after wave and buy gear in between. You move, the shooting happens by itself. Best with a keyboard, works with your thumb too.</p>
-  <p class="controls"><a class="btn" href="/en/games/arena.html">Play Arena</a></p>
-  <h2>Game of Life</h2>
-  <p>One grid, four rules, endless patterns (John Conway, 1970). A cell survives with two or three live neighbours and is born with exactly three. Draw cells with mouse or finger and press Start.</p>
-  <div class="board"><canvas id="life" role="img" aria-label="Game of Life"></canvas></div>
-  <div class="controls">
-    <button id="run" class="btn" data-start="Start" data-pause="Pause" aria-pressed="false">Start</button>
-    <button id="step">Step</button><button id="random">Random</button><button id="clear">Clear</button>
-    <span class="stats">Generation <b id="gen">0</b> · alive <b id="alive">0</b></span>
-  </div>
-  <h2>Reaction test</h2>
-  <p>How fast are you? Wait until the field turns green, then tap, click or press space. About 200 to 300 ms is typical. The score is the median of your last five tries; nothing is stored.</p>
-  <button id="pad" class="pad" data-start="Click to start" data-wait="Wait …" data-go="Now!" data-early="Too early! Again" data-again="again">Click to start</button>
-  <div class="controls">
-    <button id="rt-reset">Reset</button>
-    <span class="stats">last <b id="rt-last">–</b> · median (5) <b id="rt-median">–</b> · tries <b id="rt-n">0</b></span>
-  </div>
-  <h2>Dice with a coach</h2>
-  <p>Five dice, three throws, 13 boxes. A program has worked the whole game out: after every choice the coach tells you what it cost on average, and at the end how much was luck and how much was you. Nothing is stored.</p>
-  <div id="dice" class="dice"></div>
-  <div class="controls">
-    <button id="throw" class="btn">New game</button>
-    <span class="stats">points <b id="total">0</b> · given away <b id="lost">0.0</b></span>
-  </div>
-  <div id="coach" class="coach" aria-live="polite"></div>
-  <div id="sheet" class="sheet"></div>
+  <p>For phone and computer, no account.</p>
+  <ul class="rows">
+    <li><a href="/en/games/chess.html"><b>Chess by link</b><span>Against a friend: move, send the link, wait.</span></a></li>
+    <li><a href="/en/games/arena.html"><b>Arena</b><span>Survive wave after wave and buy gear in between.</span></a></li>
+    <li><a href="/en/games/dice.html"><b>Dice with a coach</b><span>The coach tells you what every decision cost.</span></a></li>
+    <li><a href="/en/games/haku.html"><b>Bell Is Afraid</b><span>A short scene from The Tale of Haku.</span></a></li>
+    <li><a href="/en/games/reaction.html"><b>Reaction test</b><span>How fast are you?</span></a></li>
+    <li><a href="/en/games/life.html"><b>Game of Life</b><span>A few rules, endless patterns.</span></a></li>
+  </ul>
 </main>
 <footer>
-  <span>© 2026 Robert Kehnen</span>
-  <nav class="legal-links" aria-label="Legal"><a href="/en/legal-notice.html">Legal notice</a><a href="/en/privacy.html">Privacy</a></nav>
+  <span>© Robert Kehnen</span>
+  <nav aria-label="Legal"><a href="/en/legal-notice.html">Legal notice</a><a href="/en/privacy.html">Privacy</a></nav>
 </footer>
 </body>
 </html>

@@ -4,58 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spiele · Robert Kehnen</title>
-<meta name="description" content="Kleine Browserspiele von Robert Kehnen: eine Szene aus The Tale of Haku, Schach per Link, eine Arena, Conways Game of Life, ein Reaktionstest und ein Würfelspiel mit Trainer.">
+<meta name="description" content="Kleine Browserspiele: Schach per Link, Arena, eine Szene aus The Tale of Haku, Würfeln mit Trainer, Reaktionstest und Game of Life.">
 <link rel="alternate" hreflang="de" href="https://robertkehnen.com/spiele/">
 <link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/games/">
 <link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/spiele/">
-<link rel="stylesheet" href="/style.css?v=18">
-<script src="/spiele/life.js?v=2" defer></script>
-<script src="/spiele/reaction.js" defer></script>
-<script src="/spiele/dice-engine.js" defer></script>
-<script src="/spiele/dice.js" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=98858b7e">
+<script src="/theme.js?v=bd754786"></script>
 </head>
 <body>
-<nav class="lang" aria-label="Sprache"><a href="/spiele/" aria-current="page">DE</a><a href="/en/games/" lang="en" hreflang="en">EN</a></nav>
-<main class="game">
-  <p class="tag"><a href="/#projects">← robertkehnen.com</a></p>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top">
+  <a class="home" href="/"><svg class="icon ring" aria-hidden="true"><use href="/icons.svg?v=41ef8528#ring"/></svg>Robert Kehnen</a>
+  <nav id="menu" popover aria-label="Menü"><a href="/ueber-mich/">Über mich</a><a href="/projekte/">Projekte</a><a href="/buecher/">Bücher</a><a href="/spiele/" aria-current="page">Spiele</a><a href="/kontakt/">Kontakt</a></nav>
+  <a class="tool" href="/en/games/" lang="en" hreflang="en" aria-label="English">EN</a>
+  <button class="tool" id="theme" type="button" aria-label="Hell oder dunkel"><svg class="icon sun" aria-hidden="true"><use href="/icons.svg?v=41ef8528#sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="/icons.svg?v=41ef8528#moon"/></svg></button>
+  <button class="tool" id="burger" type="button" popovertarget="menu" aria-label="Menü"><svg class="icon menu" aria-hidden="true"><use href="/icons.svg?v=41ef8528#menu"/></svg></button>
+</header>
+<main id="main">
   <h1>Spiele</h1>
-  <h2>Bell hat Angst</h2>
-  <p>Eine kurze Szene aus <a href="/books/the-tale-of-haku.html" hreflang="en">The Tale of Haku</a>: Angst besiegt man hier nicht, man gibt sie zurück.</p>
-  <p class="controls"><a class="btn" href="/spiele/haku.html">Szene spielen</a></p>
-  <h2>Schach per Link</h2>
-  <p>Gegen einen Freund, ohne Konto: Du ziehst und schickst den Link, er zieht und schickt ihn zurück. Das ganze Spiel steckt im Link.</p>
-  <p class="controls"><a class="btn" href="/spiele/schach.html">Schach spielen</a></p>
-  <h2>Arena</h2>
-  <p>Überleb Welle um Welle, kauf dazwischen Ausrüstung. Du läufst, geschossen wird von allein. Am besten mit Tastatur, geht auch mit dem Daumen.</p>
-  <p class="controls"><a class="btn" href="/spiele/arena.html">Arena spielen</a></p>
-  <h2>Game of Life</h2>
-  <p>Ein Raster, vier Regeln, unendlich viele Muster (John Conway, 1970). Jede Zelle lebt weiter, wenn sie zwei oder drei lebende Nachbarn hat, und erwacht bei genau drei. Zeichne Zellen mit Maus oder Finger und drück Start.</p>
-  <div class="board"><canvas id="life" role="img" aria-label="Game of Life"></canvas></div>
-  <div class="controls">
-    <button id="run" class="btn" data-start="Start" data-pause="Pause" aria-pressed="false">Start</button>
-    <button id="step">Schritt</button><button id="random">Zufall</button><button id="clear">Leeren</button>
-    <span class="stats">Generation <b id="gen">0</b> · lebend <b id="alive">0</b></span>
-  </div>
-  <h2>Reaktionstest</h2>
-  <p>Wie schnell reagierst du? Warte, bis das Feld grün wird, dann tippe, klicke oder drück die Leertaste. Typisch sind etwa 200 bis 300 ms. Gezählt wird der Median deiner letzten fünf Versuche, gespeichert wird nichts.</p>
-  <button id="pad" class="pad" data-start="Klicken zum Starten" data-wait="Warten …" data-go="Jetzt!" data-early="Zu früh! Nochmal" data-again="nochmal">Klicken zum Starten</button>
-  <div class="controls">
-    <button id="rt-reset">Zurücksetzen</button>
-    <span class="stats">letzter <b id="rt-last">–</b> · Median (5) <b id="rt-median">–</b> · Versuche <b id="rt-n">0</b></span>
-  </div>
-  <h2>Würfeln mit Trainer</h2>
-  <p>Fünf Würfel, drei Würfe, 13 Felder. Ein Programm hat das Spiel vollständig durchgerechnet: Der Trainer sagt dir nach jeder Entscheidung, was sie im Schnitt gekostet hat, und am Ende, was Glück war und was du. Gespeichert wird nichts.</p>
-  <div id="dice" class="dice"></div>
-  <div class="controls">
-    <button id="throw" class="btn">Neues Spiel</button>
-    <span class="stats">Punkte <b id="total">0</b> · verschenkt <b id="lost">0,0</b></span>
-  </div>
-  <div id="coach" class="coach" aria-live="polite"></div>
-  <div id="sheet" class="sheet"></div>
+  <p>Für Handy und Computer, ohne Konto.</p>
+  <ul class="rows">
+    <li><a href="/spiele/schach.html"><b>Schach per Link</b><span>Gegen einen Freund: ziehen, Link schicken, warten.</span></a></li>
+    <li><a href="/spiele/arena.html"><b>Arena</b><span>Überleb Welle um Welle und kauf dazwischen Ausrüstung.</span></a></li>
+    <li><a href="/spiele/wuerfel.html"><b>Würfeln mit Trainer</b><span>Der Trainer sagt dir, was jede Entscheidung gekostet hat.</span></a></li>
+    <li><a href="/spiele/haku.html"><b>Bell hat Angst</b><span>Eine kurze Szene aus The Tale of Haku.</span></a></li>
+    <li><a href="/spiele/reaktion.html"><b>Reaktionstest</b><span>Wie schnell bist du?</span></a></li>
+    <li><a href="/spiele/life.html"><b>Game of Life</b><span>Wenige Regeln, endlose Muster.</span></a></li>
+  </ul>
 </main>
 <footer>
-  <span>© 2026 Robert Kehnen</span>
-  <nav class="legal-links" aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
+  <span>© Robert Kehnen</span>
+  <nav aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
 </footer>
 </body>
 </html>

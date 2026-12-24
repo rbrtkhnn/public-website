@@ -4,95 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robert Kehnen</title>
-<meta name="description" content="Robert Kehnen: Informatikstudent und Java-Backend-Entwickler in Dortmund. Baut Software, schreibt Bücher und arbeitet an besseren Gewohnheiten.">
+<meta name="description" content="Robert Kehnen aus Dortmund: Informatikstudent und Softwareentwickler. Projekte, Bücher und kleine Spiele.">
 <link rel="alternate" hreflang="de" href="https://robertkehnen.com/">
 <link rel="alternate" hreflang="en" href="https://robertkehnen.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://robertkehnen.com/">
-<link rel="stylesheet" href="/style.css?v=18">
-<script src="/script.js" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=98858b7e">
+<script src="/theme.js?v=bd754786"></script>
 </head>
 <body>
-<header class="hero">
-  <nav class="lang" aria-label="Sprache"><a href="/" aria-current="page">DE</a><a href="/en/" lang="en" hreflang="en">EN</a></nav>
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div>
-      <p class="tag">// developer · student · curious</p>
-      <h1>Robert Kehnen</h1>
-      <p class="lead">Ich baue verlässliche Software, teste sie, bis sie hält, und experimentiere weiter: mit Code, Büchern und dem menschlichen Körper.</p>
-      <a class="btn" href="#about">Lern mich kennen ↓</a>
-    </div>
-    <img class="portrait" src="/photo.jpg" alt="Porträt von Robert Kehnen" width="240" height="240">
-  </div>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top">
+  <a class="home" href="/"><svg class="icon ring" aria-hidden="true"><use href="/icons.svg?v=41ef8528#ring"/></svg>Robert Kehnen</a>
+  <nav id="menu" popover aria-label="Menü"><a href="/ueber-mich/">Über mich</a><a href="/projekte/">Projekte</a><a href="/buecher/">Bücher</a><a href="/spiele/">Spiele</a><a href="/kontakt/">Kontakt</a></nav>
+  <a class="tool" href="/en/" lang="en" hreflang="en" aria-label="English">EN</a>
+  <button class="tool" id="theme" type="button" aria-label="Hell oder dunkel"><svg class="icon sun" aria-hidden="true"><use href="/icons.svg?v=41ef8528#sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="/icons.svg?v=41ef8528#moon"/></svg></button>
+  <button class="tool" id="burger" type="button" popovertarget="menu" aria-label="Menü"><svg class="icon menu" aria-hidden="true"><use href="/icons.svg?v=41ef8528#menu"/></svg></button>
 </header>
-
-<main class="home">
-  <section class="block about" id="about" aria-labelledby="about-h">
-    <div class="wrap reveal">
-      <p class="tag">01 · Über mich</p>
-      <h2 id="about-h">Entwickler aus Handwerk, Wissenschaftler aus Gewohnheit.</h2>
-      <p>Ich studiere <strong>Informatik</strong> an der TU Dortmund und arbeite als <strong>Java-Backend-Entwickler</strong>. Zur Entwicklung bin ich über zwei Jahre Softwaretest gekommen. Deshalb ist mir genauso wichtig, ob etwas hält, wie was es tut.</p>
-      <p>Außerdem habe ich ein <strong>Start-up für digitale Barrierefreiheit mitgegründet</strong>, weil gute Software für alle funktionieren sollte.</p>
-      <ul class="facts">
-        <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#map-pin"/></svg>Dortmund</li>
-        <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#graduation-cap"/></svg>TU Dortmund</li>
-        <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#coffee"/></svg>Java-Backend</li>
-        <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#accessibility"/></svg>Barrierefreiheit</li>
-      </ul>
+<main id="main">
+  <div class="intro">
+    <img class="portrait" src="/photo.jpg" alt="Porträt von Robert Kehnen" width="160" height="160">
+    <div>
+      <h1>Robert Kehnen</h1>
+      <p class="lead">Ich studiere Informatik an der TU Dortmund und arbeite nebenbei als Softwareentwickler im Java-Backend.</p>
+      <p>Mich interessiert Wissenschaft in fast jeder Form. Ich bringe mir KI‑Entwicklung bei und stecke viel Zeit in Training, Ernährung und einen Alltag, der gut funktioniert.</p>
+      <a class="btn" href="/ueber-mich/">Mehr über mich</a>
     </div>
-  </section>
-
-  <section class="block" id="skills" aria-labelledby="skills-h">
-    <div class="wrap reveal">
-      <p class="tag">02 · Werkzeugkasten</p>
-      <h2 id="skills-h">Womit ich arbeite</h2>
-      <div class="grid">
-        <article class="card"><svg class="icon" aria-hidden="true"><use href="/icons.svg#server"/></svg><h3>Backend</h3><p>Services, die laufen und lesbar bleiben.</p>
-          <ul class="chips"><li>Java</li><li>Spring</li><li>Hibernate</li><li>SQL</li></ul></article>
-        <article class="card"><svg class="icon" aria-hidden="true"><use href="/icons.svg#flask-conical"/></svg><h3>Testing</h3><p>Dinge absichtlich kaputt machen, bevor es Nutzer tun.</p>
-          <ul class="chips"><li>JUnit</li><li>Mockito</li><li>Ranorex</li></ul></article>
-        <article class="card"><svg class="icon" aria-hidden="true"><use href="/icons.svg#globe"/></svg><h3>Web</h3><p>Saubere, barrierearme Seiten wie diese.</p>
-          <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></article>
-        <article class="card"><svg class="icon" aria-hidden="true"><use href="/icons.svg#wrench"/></svg><h3>Tools</h3><p>Das tägliche Werkzeug.</p>
-          <ul class="chips"><li>Git</li><li>Docker</li><li>Linux</li><li>IntelliJ</li></ul></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="interests" aria-labelledby="interests-h">
-    <div class="wrap reveal">
-      <p class="tag">03 · Neben dem Code</p>
-      <h2 id="interests-h">Was mich neugierig hält</h2>
-      <div class="grid">
-        <details class="card interest"><summary><svg class="icon" aria-hidden="true"><use href="/icons.svg#book-open"/></svg><h3>Schreiben</h3><span class="sub">Zwei Bücher in Arbeit.</span><span class="hint" aria-hidden="true">+</span></summary>
-          <p><a href="/books/beauty-of-neutrality.html" lang="en" hreflang="en"><em>beauty of neutrality</em></a>, ein Leitfaden für einen besseren Alltag, und <a href="/books/the-tale-of-haku.html" lang="en" hreflang="en"><em>The Tale of Haku</em></a>, ein Fantasy-Roman. Beide sind noch im Entstehen und auf Englisch; was fertig ist, kannst du hier lesen.</p></details>
-        <details class="card interest"><summary><svg class="icon" aria-hidden="true"><use href="/icons.svg#piano"/></svg><h3>Klavier</h3><span class="sub">Selbst beigebracht, ein Stück nach dem anderen.</span><span class="hint" aria-hidden="true">+</span></summary>
-          <p>Ich lerne seit 2025. Der Beweis, dass Übung Talent schlägt, langsam.</p></details>
-        <details class="card interest"><summary><svg class="icon" aria-hidden="true"><use href="/icons.svg#dumbbell"/></svg><h3>Training &amp; Ernährung</h3><span class="sub">Der Körper als Langzeitexperiment.</span><span class="hint" aria-hidden="true">+</span></summary>
-          <p>Krafttraining seit 2017, dazu die Wissenschaft dahinter: Ernährung, Regeneration, Gewohnheiten. Davor Volleyball und Handball.</p></details>
-        <details class="card interest"><summary><svg class="icon" aria-hidden="true"><use href="/icons.svg#bot"/></svg><h3>Bauen mit KI</h3><span class="sub">Mit KI arbeiten, nicht nur sie benutzen.</span><span class="hint" aria-hidden="true">+</span></summary>
-          <p>Ich erkunde, wie KI die Art verändert, wie wir Software bauen: Diese Website ist zusammen mit einer KI entstanden, die auf meinem eigenen Server läuft.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="projects" aria-labelledby="projects-h">
-    <div class="wrap reveal">
-      <p class="tag">04 · Lab</p>
-      <h2 id="projects-h">Projekte</h2>
-      <div class="grid">
-        <article class="card project"><span class="badge">live</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#code-xml"/></svg><h3>Diese Website</h3><p>Handgeschriebenes HTML, CSS und etwas JavaScript. Keine Frameworks, kein Tracking.</p></article>
-        <article class="card project"><span class="badge">im Einsatz</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#calendar-days"/></svg><h3>Persönliche Produktivitäts-App</h3><p>Ein privater Tagesplaner, der Termine, Aufgaben und Gewohnheiten in einem geordneten Tag vereint.</p></article>
-        <article class="card project"><span class="badge">neu</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#gamepad-2"/></svg><h3><a class="stretch" href="/spiele/">Spiele</a></h3><p>Kleine Browserspiele: eine Szene aus The Tale of Haku, Schach per Link, eine Arena, Conways Game of Life, ein Reaktionstest und ein Würfelspiel mit Trainer.</p></article>
-        <article class="card project"><span class="badge">neu</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#bot"/></svg><h3><a class="stretch" href="/ki/">Eine winzige KI</a></h3><p>Ein Sprachmodell mit 27.483 Zahlen, das im Browser läuft und Namen erfindet. Schau ihm beim Lernen zu.</p></article>
-      </div>
-    </div>
-  </section>
+  </div>
+  <ul class="rows">
+    <li><a href="/projekte/"><b>Projekte</b><span>Eine Tages-App, eine winzige KI und diese Website</span></a></li>
+    <li><a href="/buecher/"><b>Bücher</b><span>beauty of neutrality und The Tale of Haku</span></a></li>
+    <li><a href="/spiele/"><b>Spiele</b><span>Schach per Link, Arena, Würfeln und drei weitere</span></a></li>
+  </ul>
 </main>
-
 <footer>
-  <span>© <span id="year">2026</span> Robert Kehnen</span>
-  <nav class="legal-links" aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
+  <span>© Robert Kehnen</span>
+  <nav aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
 </footer>
 </body>
 </html>

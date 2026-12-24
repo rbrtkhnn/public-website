@@ -105,7 +105,7 @@
       if (m.x === null) { m.x = x; m.y = y; }
       const f = Math.min(1, dt * (m.at === "gone" ? 2.2 : 5)); m.x += (x - m.x) * f; m.y += (y - m.y) * f;
       const a = m.at === "gone" ? Math.max(0, 1 - m.gone / 1.3) : .9; if (!a) continue;
-      ctx.globalAlpha = a; ctx.fillStyle = colour.warn; ctx.beginPath(); ctx.arc(m.x, m.y, .055 * k, 0, 7); ctx.fill();
+      ctx.globalAlpha = a; ctx.fillStyle = colour.red; ctx.beginPath(); ctx.arc(m.x, m.y, .055 * k, 0, 7); ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
@@ -115,7 +115,7 @@
     const r = canvas.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; HT = r.height; canvas.width = W * d; canvas.height = HT * d; ctx.setTransform(d, 0, 0, d, 0, 0);
     k = Math.min(W / 8, HT / 4.6); ground = HT * .76;
   }
-  function paint() { const c = getComputedStyle(document.documentElement); for (const n of ["text", "muted", "accent", "warn", "line", "bg2"]) colour[n] = c.getPropertyValue("--" + n).trim(); }
+  function paint() { const c = getComputedStyle(document.documentElement); for (const n of ["text", "muted", "green", "red", "line", "soft"]) colour[n] = c.getPropertyValue("--" + n).trim(); }
   const stroke = (c, w, ...pts) => { ctx.strokeStyle = c; ctx.lineWidth = w * k; ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
   const disc = (c, x, y, rx, ry = rx, a = 0) => { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, a, 0, 7); ctx.fill(); };
   function person(x, y, c, hand, sit) {
@@ -141,7 +141,7 @@
   }
   function drawHum() {
     for (let i = 0; i < 4; i++) {
-      ctx.globalAlpha = .15 + .55 * hum - i * .08 * hum; ctx.strokeStyle = hum > .02 ? colour.accent : colour.muted; ctx.lineWidth = Math.max(1, .03 * k); ctx.beginPath();
+      ctx.globalAlpha = .15 + .55 * hum - i * .08 * hum; ctx.strokeStyle = hum > .02 ? colour.green : colour.muted; ctx.lineWidth = Math.max(1, .03 * k); ctx.beginPath();
       for (let x = 0; x <= W; x += 6) { const y = ground + (.22 + i * .26) * k + Math.sin(x / k * (1.1 + i * .23) + clock * (still ? 0 : .9 + i * .3)) * .07 * k * hum; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
       ctx.stroke();
     }
@@ -151,9 +151,9 @@
     ctx.clearRect(0, 0, W, HT); const c = colour.text;
     const line = y => stroke(colour.line, .04, [0, y], [W, y]);
     if (scene === "roof") {
-      for (let i = 0; i < 26; i++) { const x = W * (.52 + i * .019), h = (.5 + .35 * Math.sin(i * 2.4)) * k; stroke(colour.line, .16, [x, ground], [x, ground - h]); if (glow > .02) { ctx.globalAlpha = glow * (.45 + (still ? 0 : .3 * Math.sin(clock * 1.3 + i * 1.7))); disc(colour.accent, x, ground - h - .22 * k - (still ? 0 : .1 * k * Math.sin(clock * .7 + i)), .05 * k); ctx.globalAlpha = 1; } }
+      for (let i = 0; i < 26; i++) { const x = W * (.52 + i * .019), h = (.5 + .35 * Math.sin(i * 2.4)) * k; stroke(colour.line, .16, [x, ground], [x, ground - h]); if (glow > .02) { ctx.globalAlpha = glow * (.45 + (still ? 0 : .3 * Math.sin(clock * 1.3 + i * 1.7))); disc(colour.green, x, ground - h - .22 * k - (still ? 0 : .1 * k * Math.sin(clock * .7 + i)), .05 * k); ctx.globalAlpha = 1; } }
       line(ground); const x = W * .24, top = ground - 1.5 * k;
-      ctx.fillStyle = colour.bg2; ctx.strokeStyle = colour.muted; ctx.lineWidth = .05 * k; ctx.beginPath(); ctx.moveTo(x - 1.3 * k, ground); ctx.lineTo(x - 1.3 * k, top + .5 * k); ctx.lineTo(x, top - .35 * k); ctx.lineTo(x + 1.3 * k, top + .5 * k); ctx.lineTo(x + 1.3 * k, ground); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = colour.soft; ctx.strokeStyle = colour.muted; ctx.lineWidth = .05 * k; ctx.beginPath(); ctx.moveTo(x - 1.3 * k, ground); ctx.lineTo(x - 1.3 * k, top + .5 * k); ctx.lineTo(x, top - .35 * k); ctx.lineTo(x + 1.3 * k, top + .5 * k); ctx.lineTo(x + 1.3 * k, ground); ctx.fill(); ctx.stroke();
       if (dogs) { ctx.globalAlpha = dogs; dog(W * .6, "#111", "#888"); dog(W * .6 + 1.3 * k, "#f4f4f4", "#777"); ctx.globalAlpha = 1; } else person(x, top - .3 * k, c, null, true);
       drawHum(); return;
     }
@@ -166,8 +166,8 @@
         stroke(colour.muted, .07, [fence - 1.4 * k, ground - .5 * k], [fence, ground - .5 * k]);
         const y = ground - 1.27 * k, pull = .12 + .42 * bow; person(fence, ground, c, [fence + .5 * k, y]);  // Ilsa
         ctx.strokeStyle = c; ctx.lineWidth = .05 * k; ctx.beginPath(); ctx.arc(fence + .12 * k, y, .5 * k, -1, 1); ctx.stroke();
-        const s = [fence + .39 * k, y], t = [s[0] - pull * k, y]; stroke(c, .025, [s[0], y - .42 * k], t, [s[0], y + .42 * k]); if (g.phase !== "calm") stroke(colour.warn, .045, t, [t[0] + .85 * k, y]);
-        if (g.time < H.FIRE) for (let i = 0; i < 5; i++) { const h = (.35 + .2 * Math.sin((still ? 0 : clock * 9) + i * 2)) * k; ctx.globalAlpha = .7; stroke(colour.warn, .12, [W - (.2 + i * .28) * k, ground], [W - (.2 + i * .28) * k, ground - h]); ctx.globalAlpha = 1; }
+        const s = [fence + .39 * k, y], t = [s[0] - pull * k, y]; stroke(c, .025, [s[0], y - .42 * k], t, [s[0], y + .42 * k]); if (g.phase !== "calm") stroke(colour.red, .045, t, [t[0] + .85 * k, y]);
+        if (g.time < H.FIRE) for (let i = 0; i < 5; i++) { const h = (.35 + .2 * Math.sin((still ? 0 : clock * 9) + i * 2)) * k; ctx.globalAlpha = .7; stroke(colour.red, .12, [W - (.2 + i * .28) * k, ground], [W - (.2 + i * .28) * k, ground - h]); ctx.globalAlpha = 1; }
         ox(face, ground, g.phase === "lost" ? colour.line : colour.muted, g.phase === "play" ? g.ox : 0); person(x, ground, c, [face + .12 * k, ground - 1.35 * k]);
         drawHum(); drawMotes(dt, { from: { x: face + 1.7 * k, y: ground - 1.22 * k, r: 1.05 * k, flat: .42 }, own: { x, y: ground - 1.1 * k, r: .32 * k } });
       } else drawHum();
@@ -226,10 +226,11 @@
     step = null;
   }
   async function story() {
+    canvas.scrollIntoView();  // picture, text and button fit together on a phone; the intro scrolls away
     hum = glow = 1; dogs = 0;
     await stone(); await animal(); await bridge(); await roof();
     const again = press(T.again); $("go").append(el("a", { href: "/books/the-tale-of-haku.html", textContent: T.read })); await again; story();
   }
-  new ResizeObserver(resize).observe(canvas); paint(); matchMedia("(prefers-color-scheme: light)").addEventListener("change", paint);
+  new ResizeObserver(resize).observe(canvas); paint(); addEventListener("theme", paint);
   $("sound").textContent = T.soundOn; resize(); requestAnimationFrame(frame); press(T.start).then(story);
 })();
