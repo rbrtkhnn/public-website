@@ -155,7 +155,7 @@ footer span, footer a { padding: 12px 0; text-decoration: none; } footer nav { d
 .panel p { margin: 12px 0 0; font-size: .9rem; line-height: 1.35; }
 .panel .money { margin: 0; }
 .panel .warn { color: var(--red); font-weight: 600; }
-.panel .controls { margin: 16px 0 0; } .panel .controls:first-child { margin: 0; }
+.panel .controls { margin: 16px 0 0; } .panel > .controls:first-child { margin: 0; }
 .arena.playing { position: fixed; inset: 0; z-index: 10; display: grid; grid-template-rows: auto minmax(0, 1fr); margin: 0; padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: var(--bg); touch-action: none; user-select: none; -webkit-user-select: none; }
 .playing .panel { touch-action: pan-y; }
 #dash, .arena:has(.panel:not([hidden])) #dash { display: none; }
@@ -174,11 +174,15 @@ footer span, footer a { padding: 12px 0; text-decoration: none; } footer nav { d
 .offer.sold { place-content: center; border-style: dashed; color: var(--muted); cursor: default; }
 .who { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
 .who label { width: 100%; font-weight: 600; }
+.who p { width: 100%; margin: 0; }
+.who .share { display: flex; gap: 12px; align-items: center; min-height: 44px; font-weight: inherit; line-height: 1.35; cursor: pointer; }
 .who input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 16px; border: 1px solid var(--muted); border-radius: 999px; background: var(--bg); color: var(--text); font: 1rem system-ui, sans-serif; }
+.who .share input { flex: none; width: 24px; height: 24px; min-height: 0; accent-color: var(--text); }
 .scores { max-width: 420px; margin: 12px 0; padding-left: 32px; font-size: .9rem; }
 .scores:empty { display: none; }
 .scores li { padding: 4px 0; } .scores li::marker { color: var(--muted); font-family: var(--mono); }
-.scores li b { float: right; margin-left: 12px; white-space: nowrap; font: 600 .9rem var(--mono); }
+.scores li b { float: right; margin-left: 12px; white-space: nowrap; font: 600 .9rem/1.6 var(--mono); }
+.scores li::after { content: ""; display: block; clear: both; }  /* beside a long name the points drop to the next line: keep them in their own row */
 .scores li span { overflow-wrap: anywhere; }
 
 /* Haku scene */

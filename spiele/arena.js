@@ -1,11 +1,15 @@
-// Arena page: drawing, input, shop and the score list on this device. Rules: arena-engine.js
+// Arena page: drawing, input, shop, the score list on this device and the one for everyone. Rules: arena-engine.js
 (() => {
   const A = Arena, $ = id => document.getElementById(id), de = document.documentElement.lang === "de";
   const T = de ? {
     start: "Spiel starten", again: "Nochmal", go: n => `Welle ${n} starten`, resume: "Weiter", quit: "Spiel beenden", paused: "Pause", close: "Schließen",
     shop: n => `Welle ${n} geschafft`, money: n => `${n} ${n === 1 ? "Münze" : "Münzen"}`, half: n => ` Von ${n} liegen gebliebenen gab es die Hälfte.`, reroll: n => `Neue Auswahl (${n})`, sold: "gekauft", boss: "Achtung: In der nächsten Welle kommt ein Boss.",
-    over: "Vorbei", result: (s, w) => `${s} ${s === 1 ? "Punkt" : "Punkte"}, Welle ${w} erreicht.`, name: "Dein Name", save: "Eintragen", good: "Das reicht für deine Bestenliste.", failed: "Dein Browser erlaubt hier kein Speichern.",
-    none: "Noch kein Eintrag.", row: (s, w) => `${s} · Welle ${w}`, clear: "Bestenliste auf diesem Gerät löschen?", level: n => `Stufe ${n}`, fresh: "neue Waffe", stronger: "+60 % Grundschaden", blade: ", eine Klinge mehr", yours: "Du hast: ",
+    over: "Vorbei", result: (s, w) => `${s} ${s === 1 ? "Punkt" : "Punkte"}, Welle ${w} erreicht.`, name: "Dein Name", save: "Eintragen", good: "Das reicht für deine Top 10.", failed: "Dein Browser erlaubt hier kein Speichern.",
+    none: "Noch kein Eintrag.", row: (s, w) => `${s} · Welle ${w}`, clear: "Deine Top 10 auf diesem Gerät löschen?", level: n => `Stufe ${n}`, fresh: "neue Waffe", stronger: "+60 % Grundschaden", blade: ", eine Klinge mehr", yours: "Du hast: ",
+    more: n => `Alle ${n} anzeigen`, loading: "Wird geladen …", away: "Die Bestenliste für alle ist gerade nicht erreichbar.", goodAll: "Das reicht für die Bestenliste für alle.",
+    share: "Auch in die Bestenliste für alle. Name, Punkte und Welle sind dann öffentlich.", public: "Name, Punkte und Welle sind dann öffentlich.", saveAll: "Für alle eintragen",
+    sending: "Wird für alle eingetragen …", shared: n => `Für alle eingetragen: Platz ${n}.`, sharedOut: "Für alle eingetragen.", lost: "Das Eintragen für alle hat nicht geklappt: Der Server ist gerade nicht erreichbar.",
+    busy: "Von deinem Anschluss kamen gerade zu viele Einträge. Versuch es in zehn Minuten noch einmal.", badName: "Dieser Name geht in der Bestenliste für alle nicht. Nimm einen anderen.", retry: "Nochmal versuchen",
     how: matchMedia("(pointer: coarse)").matches ? "Zieh mit dem Daumen, um zu laufen. Tippen mit einem zweiten Finger oder auf den Knopf: Sprung." : "Laufen: WASD oder Pfeiltasten. Sprung: Leertaste. Pause: Esc.",
     weapons: { pistol: ["Pistole", "zuverlässig, mittlere Reichweite"], fan: ["Fächer", "fünf Schüsse, nur nah"], needle: ["Nadel", "weit, geht durch vier Gegner"], orbit: ["Klingen", "kreisen um dich"] },
     items: { power: "Hantel", haste: "Metronom", heart: "Herz", boots: "Laufschuhe", scope: "Fernglas", plate: "Weste", moss: "Moos", magnet: "Magnet", clover: "Kleeblatt", glass: "Glas", lead: "Blei", coffee: "Kaffee" },
@@ -13,8 +17,12 @@
   } : {
     start: "Start game", again: "Play again", go: n => `Start wave ${n}`, resume: "Resume", quit: "End game", paused: "Paused", close: "Close",
     shop: n => `Wave ${n} cleared`, money: n => `${n} ${n === 1 ? "coin" : "coins"}`, half: n => ` You got half of the ${n} left lying around.`, reroll: n => `New offers (${n})`, sold: "bought", boss: "Watch out: the next wave brings a boss.",
-    over: "Game over", result: (s, w) => `${s} ${s === 1 ? "point" : "points"}, reached wave ${w}.`, name: "Your name", save: "Add", good: "That makes your top ten.", failed: "Your browser does not allow storage here.",
-    none: "No entries yet.", row: (s, w) => `${s} · wave ${w}`, clear: "Delete the top ten on this device?", level: n => `level ${n}`, fresh: "new weapon", stronger: "+60% base damage", blade: ", one more blade", yours: "You have: ",
+    over: "Game over", result: (s, w) => `${s} ${s === 1 ? "point" : "points"}, reached wave ${w}.`, name: "Your name", save: "Add", good: "That makes your top 10.", failed: "Your browser does not allow storage here.",
+    none: "No entries yet.", row: (s, w) => `${s} · wave ${w}`, clear: "Delete your top 10 on this device?", level: n => `level ${n}`, fresh: "new weapon", stronger: "+60% base damage", blade: ", one more blade", yours: "You have: ",
+    more: n => `Show all ${n}`, loading: "Loading …", away: "The list for everyone cannot be reached right now.", goodAll: "That makes the list for everyone.",
+    share: "Also add it to the list for everyone. Name, points and wave are then public.", public: "Name, points and wave are then public.", saveAll: "Add for everyone",
+    sending: "Adding it for everyone …", shared: n => `Added for everyone: place ${n}.`, sharedOut: "Added for everyone.", lost: "Adding it for everyone did not work: the server cannot be reached right now.",
+    busy: "Too many entries came from your connection just now. Try again in ten minutes.", badName: "This name does not work in the list for everyone. Choose another one.", retry: "Try again",
     how: matchMedia("(pointer: coarse)").matches ? "Drag with your thumb to move. Tap with a second finger or on the button to dash." : "Move: WASD or arrow keys. Dash: space. Pause: Esc.",
     weapons: { pistol: ["Pistol", "reliable, medium range"], fan: ["Fan", "five shots, close range only"], needle: ["Needle", "long range, goes through four enemies"], orbit: ["Blades", "circle around you"] },
     items: { power: "Dumbbell", haste: "Metronome", heart: "Heart", boots: "Running shoes", scope: "Binoculars", plate: "Vest", moss: "Moss", magnet: "Magnet", clover: "Clover", glass: "Glass", lead: "Lead", coffee: "Coffee" },
@@ -30,15 +38,42 @@
   let g = null, running = false, loop = 0, quiet = 0, last = 0, rest = 0, size = 0, sparks = [], colour = {}, name = "";
   const keys = new Set(); let stick = null, dash = false;
 
-  // --- score list ---
+  // --- score list on this device ---
   const KEY = "arena-scores";
   const scores = () => { try { return A.clean(JSON.parse(localStorage.getItem(KEY))); } catch { return []; } };
+  const line = r => el("li", {}, el("span", { dir: "auto", textContent: r.name }), el("b", { textContent: T.row(r.score, r.wave) }));  // dir: a name written from right to left must not turn the row around
   function list() {
     const rows = scores();
-    $("scores").replaceChildren(...rows.map(r => el("li", {}, el("span", { textContent: r.name }), el("b", { textContent: T.row(r.score, r.wave) }))));
+    $("scores").replaceChildren(...rows.map(line));
     $("none").textContent = rows.length ? "" : T.none; $("clear").hidden = !rows.length;
   }
   $("clear").addEventListener("click", () => { if (confirm(T.clear)) { try { localStorage.removeItem(KEY); } catch {} list(); } });
+
+  // --- score list for everyone: the game never waits for it ---
+  const SERVER = "https://scores.robertkehnen.com/scores", ask = more => fetch(SERVER, { cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(8000), ...more });
+  let shared = null, calls = 0, whole = false;  // shared: the rows, or null while the server cannot be reached
+  function listAll() {
+    const rows = shared ?? [];
+    $("all").replaceChildren(...rows.slice(0, whole ? A.SHARED : 10).map(line));
+    $("all-none").textContent = !shared ? T.away : rows.length ? "" : T.none; $("more").textContent = T.more(rows.length); $("more").hidden = whole || rows.length <= 10;
+  }
+  async function load() {
+    const call = ++calls; let rows = null;
+    if (!shared) $("all-none").textContent = T.loading;
+    try { const r = await ask(), data = r.ok && (await r.json()).scores; if (Array.isArray(data)) rows = A.clean(data, A.SHARED); } catch {}
+    if (call === calls) { shared = rows; listAll(); }  // an older answer that comes later is out of date
+    return rows;
+  }
+  $("more").addEventListener("click", () => { whole = true; listAll(); const next = $("all").children[10]; next.tabIndex = -1; next.focus({ preventScroll: true }); });  // the button is gone: go on at the first new row
+  // Adds one entry; gives its place (0: not among the 50) or what went wrong. unsure: an earlier try got no answer and may have been stored all the same.
+  async function publish(entry, unsure) {
+    const same = r => r.name === entry.name && r.score === entry.score && r.wave === entry.wave;
+    if (unsure) { const rows = await load(); if (!rows) return { error: "lost" }; if (rows.some(same)) return { place: rows.findIndex(same) + 1 }; }
+    let status, id;
+    try { const r = await ask({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(entry) }); status = r.status; id = (await r.json()).id; } catch {}
+    if (status !== 201) return { error: { 400: "badName", 429: "busy" }[status] ?? "lost" };
+    return { place: (await load() ?? []).findIndex(r => id ? r.id === id : same(r)) + 1 };
+  }
 
   addEventListener("beforeunload", e => { if (g && g.phase !== "over" && g.score) e.preventDefault(); });  // a reload or a back gesture would end the run without a word
   // --- panels ---
@@ -49,7 +84,7 @@
   }
   const row = (...kids) => el("div", { className: "controls" }, ...kids), text = (t, c = "") => el("p", { textContent: t, className: c });
   function intro() { show("", row(button(T.start, begin, true)), text(T.how)); }
-  function begin() { g = A.start(crypto.getRandomValues(new Int32Array(1))[0]); full(true); play(); }
+  function begin() { g = A.start(crypto.getRandomValues(new Int32Array(1))[0]); full(true); play(); load(); }
   function full(on) { root.classList.toggle("playing", on); document.documentElement.classList.toggle("locked", on); for (const e of document.querySelectorAll("body > :not(main), main > :not(#arena)")) e.inert = on; resize(); }
   function play() { panel.hidden = true; keys.clear(); stick = null; dash = false; sparks = []; running = true; last = performance.now(); rest = 0; canvas.focus({ preventScroll: true }); cancelAnimationFrame(loop); loop = requestAnimationFrame(frame); }
   function pause() { if (!running) return; running = false; show(T.paused, text(T.how), row(button(T.resume, play, true), button(T.quit, over))); }
@@ -70,18 +105,38 @@
   }
   function over() {
     running = false; g.phase = "over";
-    const listed = A.makesList(scores(), g.score);
-    const end = row(button(T.again, begin, !listed), button(T.close, () => { g = null; full(false); intro(); $("panel").querySelector("button").focus(); }));
-    if (!listed) return show(T.over, text(T.result(g.score, g.wave)), end);
-    const input = el("input", { id: "who", maxLength: 16, required: true, value: name, autocomplete: "nickname" }), form = el("form", { className: "who" }, el("label", { htmlFor: "who", textContent: T.name }), input, el("button", { className: "btn", textContent: T.save }));
-    const { score, wave } = g;
-    form.addEventListener("submit", e => {
-      e.preventDefault(); if (!input.value.trim()) return;
-      name = input.value.trim();
-      try { localStorage.setItem(KEY, JSON.stringify(A.clean([...scores(), { name, score, wave }]))); } catch { form.replaceWith(text(T.failed)); return; }
-      list(); const copy = $("scores").cloneNode(true); copy.removeAttribute("id"); form.replaceWith(copy); end.firstChild.className = "btn"; end.firstChild.focus();
-    });
-    show(T.over, text(T.result(score, wave) + " " + T.good), form, end);
+    const { score, wave } = g, own = A.makesList(scores(), score), all = !!shared && A.makesList(shared, score, A.SHARED);
+    const end = row(button(T.again, begin, !own && !all), button(T.close, () => { g = null; full(false); intro(); $("panel").querySelector("button").focus(); }));
+    if (!own && !all) return show(T.over, text(T.result(score, wave)), end);
+    const say = text(""), slot = el("div"), box = el("input", { type: "checkbox" }), after = []; let unsure = false;  // slot: the form, then what came of it; after: what stays below that
+    say.setAttribute("role", "status");
+    const put = (message, ...kids) => { say.textContent = message; slot.replaceChildren(...kids, ...after); end.firstChild.className = slot.querySelector(".btn") ? "" : "btn"; };  // one black button at a time
+    const form = (label, extra, act) => {
+      const input = el("input", { id: "who", required: true, value: name, autocomplete: "nickname" }), f = el("form", { className: "who" }, el("label", { htmlFor: "who", textContent: T.name }), input, extra, el("button", { className: "btn", textContent: label }));
+      // not maxLength: that would count an emoji as two or more
+      for (const t of ["input", "compositionend"]) input.addEventListener(t, e => { const c = [...input.value.normalize("NFC")]; if (!e.isComposing && c.length > 20) input.value = c.slice(0, 20).join(""); });
+      f.addEventListener("submit", e => { e.preventDefault(); const who = A.tidy(input.value); if (who) { name = who; act(who); } });
+      return f;
+    };
+    const share = async who => {
+      put(T.sending); end.firstChild.focus({ preventScroll: true }); panel.scrollTop = 0;  // on a small phone the message stays in view, not the button
+      const { place, error } = await publish({ name: who, score, wave }, unsure);
+      if (error === "lost") unsure = true;
+      if (!say.isConnected || panel.hidden) return;  // the visitor went on: nothing here concerns them any more
+      quiet = performance.now() + 400;  // the buttons may move under a finger
+      if (!error) put(place ? T.shared(place) : T.sharedOut);
+      else if (error === "badName") put(T.badName, form(T.saveAll, text(T.public), share));
+      else put(T[error], row(button(T.retry, () => share(who))));
+    };
+    slot.append(form(own ? T.save : T.saveAll, !own ? text(T.public) : all ? el("label", { className: "share" }, box, T.share) : "", who => {
+      if (own) try {
+        localStorage.setItem(KEY, JSON.stringify(A.clean([...scores(), { name: who, score, wave }])));
+        list(); const copy = $("scores").cloneNode(true); copy.removeAttribute("id"); after.push(copy);
+      } catch { after.push(text(T.failed)); }
+      if (!own || box.checked) share(who); else { put(""); end.firstChild.focus(); }
+    }));
+    show(T.over, text(T.result(score, wave) + " " + (own ? T.good : T.goodAll)), say, slot, end);
+
   }
 
   // --- input ---
@@ -171,5 +226,5 @@
     if (g.phase === "shop") shop(); else if (g.phase === "over") over(); else loop = requestAnimationFrame(frame);
   }
   addEventListener("resize", resize); addEventListener("theme", resize);
-  list(); resize(); intro();
+  list(); resize(); intro(); load();
 })();

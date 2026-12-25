@@ -59,6 +59,15 @@ assert.deepEqual(play(5, dodge).score, play(5, dodge).score);
 { // the stored list may hold anything
   for (const bad of [null, 5, "x", {}, [null, 1, { name: 5, score: 1, wave: 1 }, { name: "a", score: 1.5, wave: 1 }, { name: "a", score: -1, wave: 1 }]]) assert.deepEqual(A.clean(bad), []);
   const l = A.clean(Array.from({ length: 14 }, (_, i) => ({ name: " " + "n".repeat(30), score: i + 1, wave: 1, extra: 1 })));
-  assert.equal(l.length, 10); assert.deepEqual(l[0], { name: "n".repeat(16), score: 14, wave: 1 }); assert.ok(A.makesList(l, 6) && !A.makesList(l, 5) && !A.makesList([], 0));
+  assert.equal(l.length, 10); assert.deepEqual(l[0], { name: "n".repeat(20), score: 14, wave: 1 }); assert.ok(A.makesList(l, 6) && !A.makesList(l, 5) && !A.makesList([], 0));
+}
+{ // names come out as the server stores them; the list for everyone uses the same rows, only more of them
+  assert.equal(A.tidy("👍".repeat(25)), "👍".repeat(20)); assert.equal(A.tidy("  a \n b "), "a b"); assert.equal(A.tidy(" \u00a0\u3000 "), "");
+  assert.equal(A.tidy("Zoe\u0308"), "Zo\u00eb"); assert.equal(A.tidy("e\u0308".repeat(20)), "\u00eb".repeat(20)); assert.equal(A.tidy("n".repeat(19) + " b"), "n".repeat(19));
+  const rows = Array.from({ length: 60 }, (_, i) => ({ id: i + 1, name: "n" + i, score: 100 - (i >> 1), wave: 1 })), l = A.clean([...rows].sort((a, b) => a.id % 2 - b.id % 2), A.SHARED);
+  assert.equal(A.SHARED, 50); assert.equal(l.length, 50); assert.deepEqual(l.map(r => r.score), rows.slice(0, 50).map(r => r.score)); assert.deepEqual(l.slice(0, 4).map(r => r.id), [2, 1, 4, 3]);
+  assert.deepEqual(A.clean([{ id: 7, name: "a", score: 1, wave: 1 }]), [{ id: 7, name: "a", score: 1, wave: 1 }]);
+  for (const id of ["7", 1.5, null, undefined]) assert.ok(!("id" in A.clean([{ id, name: "a", score: 1, wave: 1 }])[0]));
+  assert.ok(!A.makesList(l, l[49].score, 50) && A.makesList(l, l[49].score + 1, 50) && A.makesList(l.slice(0, 49), 1, 50)); assert.deepEqual(A.clean({ scores: 1 }.scores, 50), []);
 }
 console.log("arena ok");

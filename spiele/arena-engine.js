@@ -185,12 +185,13 @@ const Arena = (() => {
     return true;
   }
 
-  // Score list: top ten, kept by the page on the device. clean() takes whatever is stored and returns only valid rows.
-  const KEEP = 10;
-  const clean = list => (Array.isArray(list) ? list : []).filter(r => r && typeof r.name === "string" && Number.isSafeInteger(r.score) && r.score > 0 && Number.isSafeInteger(r.wave) && r.wave > 0)
-    .map(r => ({ name: r.name.trim().slice(0, 16) || "?", score: r.score, wave: r.wave })).sort((a, b) => b.score - a.score).slice(0, KEEP);
-  const makesList = (list, score) => score > 0 && (list.length < KEEP || score > list[KEEP - 1].score);
+  // Score lists: the top ten the page keeps on the device, and the best 50 of everyone from the owner's server. clean() takes whatever is stored or sent and returns only valid rows.
+  const KEEP = 10, SHARED = 50;
+  const tidy = name => [...name.normalize("NFC").trim().replace(/\s+/g, " ")].slice(0, 20).join("").trim();  // as the server stores it, so a name can be found again in its answer
+  const clean = (list, keep = KEEP) => (Array.isArray(list) ? list : []).filter(r => r && typeof r.name === "string" && Number.isSafeInteger(r.score) && r.score > 0 && Number.isSafeInteger(r.wave) && r.wave > 0)
+    .map(r => ({ name: tidy(r.name) || "?", score: r.score, wave: r.wave, ...(Number.isSafeInteger(r.id) && { id: r.id }) })).sort((a, b) => b.score - a.score).slice(0, keep);
+  const makesList = (list, score, keep = KEEP) => score > 0 && (list.length < keep || score > list[keep - 1].score);
 
-  return { W, DT, TOP, SLOTS, WEAPONS, ITEMS, ENEMIES, start, step, next, buy, reroll, rollPrice, bladesAt, maxHp, stat, waveTime, clean, makesList };
+  return { W, DT, TOP, SLOTS, WEAPONS, ITEMS, ENEMIES, start, step, next, buy, reroll, rollPrice, bladesAt, maxHp, stat, waveTime, SHARED, tidy, clean, makesList };
 })();
 if (typeof module !== "undefined") module.exports = Arena;
