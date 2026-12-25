@@ -119,12 +119,13 @@
       return f;
     };
     const share = async who => {
-      put(T.sending); end.firstChild.focus({ preventScroll: true }); panel.scrollTop = 0;  // on a small phone the message stays in view, not the button
+      const head = panel.querySelector("h2");
+      put(T.sending); head.focus({ preventScroll: true }); panel.scrollTop = 0;  // on the title, not on "again": a second Enter would start a game and hide a failure
       const { place, error } = await publish({ name: who, score, wave }, unsure);
       if (error === "lost") unsure = true;
       if (!say.isConnected || panel.hidden) return;  // the visitor went on: nothing here concerns them any more
       quiet = performance.now() + 400;  // the buttons may move under a finger
-      if (!error) put(place ? T.shared(place) : T.sharedOut);
+      if (!error) { put(place ? T.shared(place) : T.sharedOut); if (document.activeElement === head) end.firstChild.focus({ preventScroll: true }); }
       else if (error === "badName") put(T.badName, form(T.saveAll, text(T.public), share));
       else put(T[error], row(button(T.retry, () => share(who))));
     };
@@ -223,7 +224,8 @@
     }
     sparks = sparks.filter(s => s.t > 0); draw();
     if (g.phase !== "fight") quiet = performance.now() + 400;
-    if (g.phase === "shop") shop(); else if (g.phase === "over") over(); else loop = requestAnimationFrame(frame);
+    if (g.phase === "shop") { shop(); if (!shared) load(); }  // back in time for the end of the run, if the server is
+    else if (g.phase === "over") over(); else loop = requestAnimationFrame(frame);
   }
   addEventListener("resize", resize); addEventListener("theme", resize);
   list(); resize(); intro(); load();

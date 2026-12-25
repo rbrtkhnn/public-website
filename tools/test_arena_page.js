@@ -145,6 +145,16 @@ const TESTS = {
     const p = await visit(DE, { list: "down" }); await NOTE(p); await p.play(500, 6); assert.equal(await hasBox(p), false); await p.enter("Mia"); assert.deepEqual(await p.names("#panel"), ["Mia"]); assert.deepEqual(p.sent, []);
     await p.press("Schließen"); assert.equal(await p.run("document.activeElement.textContent"), "Spiel starten"); assert.equal(await p.text("#all-none"), AWAY); await p.close();
   },
+  async "server back during a run: sharing is offered at its end"() {
+    const p = await visit(DE, { list: "down" }); await NOTE(p); await p.run(`{ const real = Arena.start; Arena.start = seed => { Arena.start = real; return Object.assign(real(seed), { time: 1 }); }; }`);
+    await p.press("Spiel starten"); await NOTE(p); p.server.list = rows(3); await p.until(`document.querySelector("#panel h2")?.textContent === "Welle 1 geschafft"`); await p.until(`document.querySelectorAll("#all li").length === 3`); const { loads } = p;
+    await p.press("Spiel beenden"); assert.ok(await hasBox(p)); assert.equal(p.loads, loads); await p.close();
+  },
+  async "Enter pressed twice while sharing does not start a game over a failure"() {
+    const p = await visit(DE, { list: rows(3) }), wait = later(); await NOTE(p); await p.play(500, 6); p.server.post = () => wait.answer; await p.enter("Mia", { tick: true }); await p.says("Wird für alle eingetragen …"); await sleep(420);
+    for (const type of ["keyDown", "keyUp"]) await p.cmd("Input.dispatchKeyEvent", { type, key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: type === "keyDown" ? "\r" : undefined });
+    assert.equal(await p.run(`document.getElementById("panel").hidden`), false); wait.give("down"); await p.says(LOST); assert.equal(await p.run("document.activeElement.textContent"), "Vorbei"); await p.close();
+  },
   async "server down while sharing: own entry kept, a retry that works"() {
     const p = await visit(DE, { list: rows(3) }), works = p.server.post; await NOTE(p); await p.play(500, 6); p.server.post = () => "down"; await p.enter("Mia", { tick: true }); await p.says(LOST); assert.equal((await p.stored()).length, 1); assert.deepEqual(await p.names("#panel"), ["Mia"]);
     p.server.list = "down"; await p.press("Nochmal versuchen"); await p.says(LOST); assert.equal(p.sent.length, 1, "without the list it cannot know whether the first try arrived");
@@ -165,7 +175,7 @@ const TESTS = {
   },
   async "a refused name: another one, for the list for everyone only"() {
     const p = await visit(DE, { list: rows(3) }), works = p.server.post; await NOTE(p); await p.play(500, 6); p.server.post = () => ({ status: 400, body: { error: "bad request" } }); await p.enter("\u2800", { tick: true }); await p.says(BAD);
-    assert.equal(await p.run("document.activeElement.textContent"), "Nochmal", "an answer does not move the focus"); assert.ok((await p.text("#panel form")).includes(PUBLIC)); assert.equal(await hasBox(p), false);
+    assert.equal(await p.run("document.activeElement.textContent"), "Vorbei", "a failure does not move the focus"); assert.ok((await p.text("#panel form")).includes(PUBLIC)); assert.equal(await hasBox(p), false);
     p.server.post = works; await p.enter("Mia", { button: "Für alle eintragen" }); await p.says("Für alle eingetragen: Platz 4."); assert.deepEqual((await p.stored()).map(r => r.name), ["\u2800"]); assert.equal(JSON.parse(p.sent[1]).name, "Mia"); await p.close();
   },
   async "no storage in this browser: sharing works all the same"() {
