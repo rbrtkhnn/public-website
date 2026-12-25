@@ -70,15 +70,16 @@
   }
   function over() {
     running = false; g.phase = "over";
-    const end = row(button(T.again, begin, true), button(T.close, () => { g = null; full(false); intro(); $("panel").querySelector("button").focus(); }));
-    if (!A.makesList(scores(), g.score)) return show(T.over, text(T.result(g.score, g.wave)), end);
+    const listed = A.makesList(scores(), g.score);
+    const end = row(button(T.again, begin, !listed), button(T.close, () => { g = null; full(false); intro(); $("panel").querySelector("button").focus(); }));
+    if (!listed) return show(T.over, text(T.result(g.score, g.wave)), end);
     const input = el("input", { id: "who", maxLength: 16, required: true, value: name, autocomplete: "nickname" }), form = el("form", { className: "who" }, el("label", { htmlFor: "who", textContent: T.name }), input, el("button", { className: "btn", textContent: T.save }));
     const { score, wave } = g;
     form.addEventListener("submit", e => {
       e.preventDefault(); if (!input.value.trim()) return;
       name = input.value.trim();
       try { localStorage.setItem(KEY, JSON.stringify(A.clean([...scores(), { name, score, wave }]))); } catch { form.replaceWith(text(T.failed)); return; }
-      list(); const copy = $("scores").cloneNode(true); copy.removeAttribute("id"); form.replaceWith(copy); end.firstChild.focus();
+      list(); const copy = $("scores").cloneNode(true); copy.removeAttribute("id"); form.replaceWith(copy); end.firstChild.className = "btn"; end.firstChild.focus();
     });
     show(T.over, text(T.result(score, wave) + " " + T.good), form, end);
   }
