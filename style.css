@@ -175,9 +175,9 @@ footer span, footer a { padding: 12px 0; text-decoration: none; } footer nav { d
 .who { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
 .who label { width: 100%; font-weight: 600; }
 .who p { width: 100%; margin: 0; }
-.who .share { display: flex; gap: 12px; align-items: center; min-height: 44px; font-weight: inherit; line-height: 1.35; cursor: pointer; }
+.who .share { display: flex; gap: 12px; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 400; line-height: 1.35; cursor: pointer; }
 .who input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 16px; border: 1px solid var(--muted); border-radius: 999px; background: var(--bg); color: var(--text); font: 1rem system-ui, sans-serif; }
-.who .share input { flex: none; width: 24px; height: 24px; min-height: 0; accent-color: var(--text); }
+.who .share input { flex: none; width: 24px; height: 24px; min-height: 0; margin: 0; accent-color: var(--text); }
 .scores { max-width: 420px; margin: 12px 0; padding-left: 32px; font-size: .9rem; }
 .scores:empty { display: none; }
 .scores li { padding: 4px 0; } .scores li::marker { color: var(--muted); font-family: var(--mono); }
