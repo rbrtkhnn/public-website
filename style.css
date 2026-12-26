@@ -180,10 +180,11 @@ footer span, footer a { padding: 12px 0; text-decoration: none; } footer nav { d
 .who .share input { flex: none; width: 24px; height: 24px; min-height: 0; margin: 0; accent-color: var(--text); }
 .scores { max-width: 420px; margin: 12px 0; padding-left: 32px; font-size: .9rem; }
 .scores:empty { display: none; }
-.scores li { padding: 4px 0; } .scores li::marker { color: var(--muted); font-family: var(--mono); }
+.scores li { padding: 4px 0; } .scores li::marker { color: var(--muted); font: .8rem var(--mono); }
 .scores li b { float: right; margin-left: 12px; white-space: nowrap; font: 600 .9rem/1.6 var(--mono); }
 .scores li::after { content: ""; display: block; clear: both; }  /* beside a long name the points drop to the next line: keep them in their own row */
 .scores li span { overflow-wrap: anywhere; }
+.panel p:has(+ .scores) { margin-top: 24px; } .panel p + .scores { margin-top: 4px; }
 
 /* Haku scene */
 .haku canvas { display: block; width: 100%; aspect-ratio: 2; max-height: 42vh; margin: 24px 0 16px; border: 1px solid var(--muted); border-radius: 12px; background: var(--soft); }

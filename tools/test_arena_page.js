@@ -84,7 +84,7 @@ async function visit(url, { list = [], post, own, width = 1280, height = 900, da
   return p;
 }
 const de = url => url === DE, later = () => { let give; const answer = new Promise(r => give = r); return { answer, give }; };
-const AWAY = "Die Bestenliste für alle ist gerade nicht erreichbar.", LOST = "Das Eintragen für alle hat nicht geklappt: Der Server ist gerade nicht erreichbar.", BUSY = "Von deinem Anschluss kamen gerade zu viele Einträge. Versuch es in zehn Minuten noch einmal.", BAD = "Dieser Name geht in der Bestenliste für alle nicht. Nimm einen anderen.";
+const AWAY = "Die Bestenliste für alle ist gerade nicht erreichbar.", LOST = "Das Eintragen für alle hat nicht geklappt: Der Server ist gerade nicht erreichbar.", BUSY = "Von deinem Anschluss kamen gerade zu viele Einträge. In zehn Minuten geht es wieder.", BAD = "Dieser Name geht in der Bestenliste für alle nicht. Nimm einen anderen.";
 const GOOD = "Das reicht für deine Top 10.", PUBLIC = "Name, Punkte und Welle sind dann öffentlich.", NOTE = p => p.until(`document.getElementById("all-none").textContent !== "Wird geladen …"`);
 const hasBox = p => p.run(`!!document.querySelector("#panel input[type=checkbox]")`);
 
@@ -122,7 +122,7 @@ const TESTS = {
   async "ticked: one exact POST, the place, the page's list; unticked again in the next run"() {
     const p = await visit(DE, { list: rows(3) }); await NOTE(p); await p.play(999, 6); await p.enter("  Zoe\u0308 \u{1F44D}  x ", { tick: true }); await p.says("Für alle eingetragen: Platz 3.");  // 999 is there already: the earlier entry stays first
     assert.deepEqual(p.sent, ['{"name":"Zoë \u{1F44D} x","score":999,"wave":6}']); assert.deepEqual(await p.names("#all"), ["Gast 1", "Gast 2", "Zoë \u{1F44D} x", "Gast 3"]); assert.deepEqual(await p.names("#panel"), ["Zoë \u{1F44D} x"]);
-    assert.equal(await p.run("document.activeElement.textContent"), "Nochmal"); assert.ok(!(await p.text("#panel")).includes("Nochmal versuchen"));
+    assert.equal(await p.run("document.activeElement.textContent"), "Nochmal"); assert.ok(!(await p.text("#panel")).includes("Erneut senden"));
     await p.play(400, 5, "Nochmal"); assert.equal(await p.run(`document.querySelector(".share input").checked`), false); assert.equal(await p.run(`document.getElementById("who").value`), "Zoë \u{1F44D} x"); await p.enter("Mia"); await sleep(100); assert.equal(p.sent.length, 1); await p.close();
   },
   async "the name field takes 20 characters, however many bytes they are"() {
@@ -157,13 +157,14 @@ const TESTS = {
   },
   async "server down while sharing: own entry kept, a retry that works"() {
     const p = await visit(DE, { list: rows(3) }), works = p.server.post; await NOTE(p); await p.play(500, 6); p.server.post = () => "down"; await p.enter("Mia", { tick: true }); await p.says(LOST); assert.equal((await p.stored()).length, 1); assert.deepEqual(await p.names("#panel"), ["Mia"]);
-    p.server.list = "down"; await p.press("Nochmal versuchen"); await p.says(LOST); assert.equal(p.sent.length, 1, "without the list it cannot know whether the first try arrived");
-    p.server.list = rows(3); p.server.post = works; await p.press("Nochmal versuchen"); await p.says("Für alle eingetragen: Platz 4."); assert.equal(p.sent.length, 2); assert.equal((await p.stored()).length, 1); await p.close();
+    assert.equal(await p.run(`[...document.querySelectorAll("#panel .btn")].map(b => b.textContent).join()`), "Erneut senden", "the black button sends again, it does not start a new game"); assert.ok((await p.text("#panel")).includes("Deine Top 10"));
+    p.server.list = "down"; await p.press("Erneut senden"); await p.says(LOST); assert.equal(p.sent.length, 1, "without the list it cannot know whether the first try arrived");
+    p.server.list = rows(3); p.server.post = works; await p.press("Erneut senden"); await p.says("Für alle eingetragen: Platz 4."); assert.equal(p.sent.length, 2); assert.equal((await p.stored()).length, 1); await p.close();
   },
   async "the answer was lost, the entry was not: no second POST"() {
     for (const lost of ["down", { status: 502, body: "" }]) {
       const p = await visit(DE, { list: rows(3) }), works = p.server.post; await NOTE(p); await p.play(500, 6); p.server.post = e => { works(e); return lost; }; await p.enter("e\u0308".repeat(20) + "zu viel", { tick: true }); await p.says(LOST);
-      await p.press("Nochmal versuchen"); await p.says("Für alle eingetragen: Platz 4."); assert.equal(p.sent.length, 1); await p.close();
+      await p.press("Erneut senden"); await p.says("Für alle eingetragen: Platz 4."); assert.equal(p.sent.length, 1); await p.close();
     }
   },
   async "stored, but the answer is unreadable: still a success"() {
@@ -171,7 +172,7 @@ const TESTS = {
   },
   async "too many entries: said so, and a retry"() {
     const p = await visit(DE, { list: rows(3) }), works = p.server.post; await NOTE(p); await p.play(500, 6); p.server.post = () => ({ status: 429, body: { error: "too many entries" } }); await p.enter("Mia", { tick: true }); await p.says(BUSY);
-    p.server.post = works; await p.press("Nochmal versuchen"); await p.says("Für alle eingetragen: Platz 4."); assert.equal((await p.stored()).length, 1); await p.close();
+    p.server.post = works; await p.press("Erneut senden"); await p.says("Für alle eingetragen: Platz 4."); assert.equal((await p.stored()).length, 1); await p.close();
   },
   async "a refused name: another one, for the list for everyone only"() {
     const p = await visit(DE, { list: rows(3) }), works = p.server.post; await NOTE(p); await p.play(500, 6); p.server.post = () => ({ status: 400, body: { error: "bad request" } }); await p.enter("\u2800", { tick: true }); await p.says(BAD);
@@ -199,7 +200,7 @@ const TESTS = {
   async "English"() {
     const p = await visit(EN, { list: rows(12) }), works = p.server.post; await p.until(`document.querySelectorAll("#all li").length === 10`); assert.equal(await p.text("#more"), "Show all 12"); assert.equal(await p.text("#all li b"), "1000 · wave 5");
     await p.play(500, 6); assert.equal(await p.text(".share"), "Also add it to the list for everyone. Name, points and wave are then public."); p.server.post = () => "down"; await p.enter("Mia", { tick: true }); await p.says("Adding it for everyone did not work: the server cannot be reached right now.");
-    p.server.post = works; await p.press("Try again"); await p.says("Added for everyone: place 13."); assert.deepEqual(p.sent, Array(2).fill('{"name":"Mia","score":500,"wave":6}')); await p.close();
+    p.server.post = works; await p.press("Send again"); await p.says("Added for everyone: place 13."); assert.deepEqual(p.sent, Array(2).fill('{"name":"Mia","score":500,"wave":6}')); await p.close();
     const q = await visit(EN, { list: "down" }); await q.until(`document.getElementById("all-none").textContent === "The list for everyone cannot be reached right now."`); await q.close();
   },
   async "it fits: phone and desktop, light and dark"() {
@@ -211,7 +212,7 @@ const TESTS = {
       await p.until(`document.querySelectorAll("#all li").length === 10`); assert.ok(await p.run(narrow), tag); assert.ok(await p.run(`[...document.querySelectorAll("#all li")].every(li => li.lastChild.getBoundingClientRect().bottom <= li.getBoundingClientRect().bottom)`), tag + ": the points stand in their own row"); await p.run(`document.getElementById("all").scrollIntoView({ block: "center" })`); await p.picture("list-" + tag);
       await p.run("scrollTo(0, 0)"); await p.play(1234, 11); await p.picture("form-" + tag); assert.ok(await p.run(narrow) && await p.run(inside), tag); assert.ok(await p.run(`document.querySelector(".share").getBoundingClientRect().height >= 44`));
       const end = `(() => { const b = document.getElementById("panel"); b.scrollTop = 1e6; return [...b.querySelectorAll("button")].at(-1).getBoundingClientRect().bottom <= Math.min(innerHeight, b.getBoundingClientRect().bottom); })()`;
-      assert.ok(await p.run(end), tag + ": the form's end can be reached"); p.server.post = () => ({ status: 429, body: {} }); await p.enter("W".repeat(20), { tick: true }); await p.says(url === DE ? BUSY : "Too many entries came from your connection just now. Try again in ten minutes."); assert.ok(await p.run(`document.querySelector("#panel [role=status]").getBoundingClientRect().top >= document.getElementById("panel").getBoundingClientRect().top`), tag + ": what came of it is in view"); await p.picture("busy-" + tag); assert.ok(await p.run(`document.querySelector("#panel .controls").getBoundingClientRect().top - document.querySelector("#panel [role=status]").getBoundingClientRect().bottom >= 12`), tag + ": air above the retry");
+      assert.ok(await p.run(end), tag + ": the form's end can be reached"); p.server.post = () => ({ status: 429, body: {} }); await p.enter("W".repeat(20), { tick: true }); await p.says(url === DE ? BUSY : "Too many entries came from your connection just now. It works again in ten minutes."); assert.ok(await p.run(`document.querySelector("#panel [role=status]").getBoundingClientRect().top >= document.getElementById("panel").getBoundingClientRect().top`), tag + ": what came of it is in view"); await p.picture("busy-" + tag); assert.ok(await p.run(`document.querySelector("#panel .controls").getBoundingClientRect().top - document.querySelector("#panel [role=status]").getBoundingClientRect().bottom >= 12`), tag + ": air above the retry");
       assert.ok(await p.run(narrow) && await p.run(inside) && await p.run(end), tag + ": the panel's end can be reached"); await p.close();
     }
   },

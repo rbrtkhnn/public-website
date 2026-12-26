@@ -9,7 +9,7 @@
     more: n => `Alle ${n} anzeigen`, loading: "Wird geladen …", away: "Die Bestenliste für alle ist gerade nicht erreichbar.", goodAll: "Das reicht für die Bestenliste für alle.",
     share: "Auch in die Bestenliste für alle. Name, Punkte und Welle sind dann öffentlich.", public: "Name, Punkte und Welle sind dann öffentlich.", saveAll: "Für alle eintragen",
     sending: "Wird für alle eingetragen …", shared: n => `Für alle eingetragen: Platz ${n}.`, sharedOut: "Für alle eingetragen.", lost: "Das Eintragen für alle hat nicht geklappt: Der Server ist gerade nicht erreichbar.",
-    busy: "Von deinem Anschluss kamen gerade zu viele Einträge. Versuch es in zehn Minuten noch einmal.", badName: "Dieser Name geht in der Bestenliste für alle nicht. Nimm einen anderen.", retry: "Nochmal versuchen",
+    busy: "Von deinem Anschluss kamen gerade zu viele Einträge. In zehn Minuten geht es wieder.", badName: "Dieser Name geht in der Bestenliste für alle nicht. Nimm einen anderen.", retry: "Erneut senden", mine: "Deine Top 10",
     how: matchMedia("(pointer: coarse)").matches ? "Zieh mit dem Daumen, um zu laufen. Tippen mit einem zweiten Finger oder auf den Knopf: Sprung." : "Laufen: WASD oder Pfeiltasten. Sprung: Leertaste. Pause: Esc.",
     weapons: { pistol: ["Pistole", "zuverlässig, mittlere Reichweite"], fan: ["Fächer", "fünf Schüsse, nur nah"], needle: ["Nadel", "weit, geht durch vier Gegner"], orbit: ["Klingen", "kreisen um dich"] },
     items: { power: "Hantel", haste: "Metronom", heart: "Herz", boots: "Laufschuhe", scope: "Fernglas", plate: "Weste", moss: "Moos", magnet: "Magnet", clover: "Kleeblatt", glass: "Glas", lead: "Blei", coffee: "Kaffee" },
@@ -22,7 +22,7 @@
     more: n => `Show all ${n}`, loading: "Loading …", away: "The list for everyone cannot be reached right now.", goodAll: "That makes the list for everyone.",
     share: "Also add it to the list for everyone. Name, points and wave are then public.", public: "Name, points and wave are then public.", saveAll: "Add for everyone",
     sending: "Adding it for everyone …", shared: n => `Added for everyone: place ${n}.`, sharedOut: "Added for everyone.", lost: "Adding it for everyone did not work: the server cannot be reached right now.",
-    busy: "Too many entries came from your connection just now. Try again in ten minutes.", badName: "This name does not work in the list for everyone. Choose another one.", retry: "Try again",
+    busy: "Too many entries came from your connection just now. It works again in ten minutes.", badName: "This name does not work in the list for everyone. Choose another one.", retry: "Send again", mine: "Your top 10",
     how: matchMedia("(pointer: coarse)").matches ? "Drag with your thumb to move. Tap with a second finger or on the button to dash." : "Move: WASD or arrow keys. Dash: space. Pause: Esc.",
     weapons: { pistol: ["Pistol", "reliable, medium range"], fan: ["Fan", "five shots, close range only"], needle: ["Needle", "long range, goes through four enemies"], orbit: ["Blades", "circle around you"] },
     items: { power: "Dumbbell", haste: "Metronome", heart: "Heart", boots: "Running shoes", scope: "Binoculars", plate: "Vest", moss: "Moss", magnet: "Magnet", clover: "Clover", glass: "Glass", lead: "Lead", coffee: "Coffee" },
@@ -127,12 +127,12 @@
       quiet = performance.now() + 400;  // the buttons may move under a finger
       if (!error) { put(place ? T.shared(place) : T.sharedOut); if (document.activeElement === head) end.firstChild.focus({ preventScroll: true }); }
       else if (error === "badName") put(T.badName, form(T.saveAll, text(T.public), share));
-      else put(T[error], row(button(T.retry, () => share(who))));
+      else put(T[error], row(button(T.retry, () => share(who), true)));
     };
     slot.append(form(own ? T.save : T.saveAll, !own ? text(T.public) : all ? el("label", { className: "share" }, box, T.share) : "", who => {
       if (own) try {
         localStorage.setItem(KEY, JSON.stringify(A.clean([...scores(), { name: who, score, wave }])));
-        list(); const copy = $("scores").cloneNode(true); copy.removeAttribute("id"); after.push(copy);
+        list(); const copy = $("scores").cloneNode(true); copy.removeAttribute("id"); after.push(el("p", {}, el("strong", { textContent: T.mine })), copy);
       } catch { after.push(text(T.failed)); }
       if (!own || box.checked) share(who); else { put(""); end.firstChild.focus(); }
     }));
