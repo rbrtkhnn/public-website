@@ -99,7 +99,7 @@ const TESTS = {
   },
   async "the list: few rows, none, loading, broken answers"() {
     for (const n of [1, 10, 11]) { const p = await visit(DE, { list: rows(n) }); await p.until(`document.querySelectorAll("#all li").length === ${Math.min(n, 10)}`); assert.equal(await p.run(`document.getElementById("more").hidden`), n < 11); await p.close(); }
-    for (const [list, sentence] of [[[], "Noch kein Eintrag."], [{ status: 500, body: { error: "server error" } }, AWAY], [{ status: 200, body: "<html>" }, AWAY], [{ status: 200, body: { scores: 5 } }, AWAY], [{ status: 200, body: "null" }, AWAY], ["down", AWAY]]) {
+    for (const [list, sentence] of [[[], "Noch kein Eintrag"], [{ status: 500, body: { error: "server error" } }, AWAY], [{ status: 200, body: "<html>" }, AWAY], [{ status: 200, body: { scores: 5 } }, AWAY], [{ status: 200, body: "null" }, AWAY], ["down", AWAY]]) {
       const p = await visit(DE, { list }); await NOTE(p); assert.equal(await p.text("#all-none"), sentence); assert.deepEqual(await p.names("#all"), []); assert.ok(await p.run(`document.getElementById("more").hidden`)); await p.close();
     }
   },

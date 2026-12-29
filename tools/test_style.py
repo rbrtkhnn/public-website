@@ -57,5 +57,8 @@ if __name__ == "__main__":
     for f in glob.glob(f"{root}/**/*.html", recursive=True):  # stacy/ is another project's build
         if not os.path.relpath(f, root).startswith("stacy") and re.search(r"<style|\sstyle=", open(f).read()):
             found.append(os.path.relpath(f, root) + ": styles of its own")
+    for f in glob.glob(f"{root}/**/*.*", recursive=True):
+        if f.endswith((".html", ".js", ".css")) and not os.path.relpath(f, root).startswith("stacy") and re.search("[\u2013\u2014]", open(f).read()):
+            found.append(os.path.relpath(f, root) + ": a long dash, use -")
     assert not found, "\n".join(found)
     print("style ok")

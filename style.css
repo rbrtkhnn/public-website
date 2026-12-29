@@ -60,7 +60,7 @@ footer span, footer a { padding: 12px 0; text-decoration: none; } footer nav { d
 .rows li > a, .rows summary { position: relative; display: block; padding: 16px 32px 16px 0; text-decoration: none; list-style: none; cursor: pointer; }
 .rows summary::-webkit-details-marker { display: none; }
 .rows li > a::after, .rows summary::after { position: absolute; right: 0; top: 16px; font-size: 1.25rem; line-height: 1.6; }
-.rows li > a::after { content: "→" / ""; } .rows summary::after { content: "+" / ""; } .rows [open] > summary::after { content: "–" / ""; }
+.rows li > a::after { content: "→" / ""; } .rows summary::after { content: "+" / ""; } .rows [open] > summary::after { content: "−" / ""; }
 .rows + p { margin-top: 24px; }
 .rows b { display: block; font-size: 1.25rem; font-weight: 600; }
 .rows span { color: var(--muted); }
@@ -71,7 +71,7 @@ footer span, footer a { padding: 12px 0; text-decoration: none; } footer nav { d
 .btn, .controls .btn, .who .btn { border-color: var(--text); background: var(--text); color: var(--bg); }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; }
 .controls:has(> [hidden]:only-child), .controls [hidden], .haku [hidden] { display: none; }
-.controls button:disabled { opacity: .5; cursor: default; }
+.controls button:disabled { border-color: var(--line); background: none; color: var(--muted); cursor: default; }
 .stats { margin-left: auto; font: .8rem var(--mono); color: var(--muted); }
 @media (max-width: 480px) { .stats { margin-left: 0; } .btn, .controls button, .controls a, .who button { padding: 8px 12px; }
   .controls:not(.haku *) > button:not(:only-of-type) { flex: 1 1 auto; }  /* phone: rows of buttons end on the page's edges; four stand two by two */

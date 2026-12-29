@@ -5,7 +5,7 @@
     start: "Spiel starten", again: "Nochmal", go: n => `Welle ${n} starten`, resume: "Weiter", quit: "Spiel beenden", paused: "Pause", close: "Schließen",
     shop: n => `Welle ${n} geschafft`, money: n => `${n} ${n === 1 ? "Münze" : "Münzen"}`, half: n => ` Von ${n} liegen gebliebenen gab es die Hälfte.`, reroll: n => `Neue Auswahl (${n})`, sold: "gekauft", boss: "Achtung: In der nächsten Welle kommt ein Boss.",
     over: "Vorbei", result: (s, w) => `${s} ${s === 1 ? "Punkt" : "Punkte"}, Welle ${w} erreicht.`, name: "Dein Name", save: "Eintragen", good: "Das reicht für deine Top 10.", failed: "Dein Browser erlaubt hier kein Speichern.",
-    none: "Noch kein Eintrag.", row: (s, w) => `${s} · Welle ${w}`, clear: "Deine Top 10 auf diesem Gerät löschen?", level: n => `Stufe ${n}`, fresh: "neue Waffe", stronger: "+60 % Grundschaden", blade: ", eine Klinge mehr", yours: "Du hast: ",
+    none: "Noch kein Eintrag", row: (s, w) => `${s} · Welle ${w}`, clear: "Deine Top 10 auf diesem Gerät löschen?", level: n => `Stufe ${n}`, fresh: "neue Waffe", stronger: "+60 % Grundschaden", blade: ", eine Klinge mehr", yours: "Du hast: ",
     more: n => `Alle ${n} anzeigen`, loading: "Wird geladen …", away: "Die Bestenliste für alle ist gerade nicht erreichbar.", goodAll: "Das reicht für die Bestenliste für alle.",
     share: "Auch in die Bestenliste für alle. Name, Punkte und Welle sind dann öffentlich.", public: "Name, Punkte und Welle sind dann öffentlich.", saveAll: "Für alle eintragen",
     sending: "Wird für alle eingetragen …", shared: n => `Für alle eingetragen: Platz ${n}.`, sharedOut: "Für alle eingetragen.", lost: "Das Eintragen für alle hat nicht geklappt: Der Server ist gerade nicht erreichbar.",
@@ -18,7 +18,7 @@
     start: "Start game", again: "Play again", go: n => `Start wave ${n}`, resume: "Resume", quit: "End game", paused: "Paused", close: "Close",
     shop: n => `Wave ${n} cleared`, money: n => `${n} ${n === 1 ? "coin" : "coins"}`, half: n => ` You got half of the ${n} left lying around.`, reroll: n => `New offers (${n})`, sold: "bought", boss: "Watch out: the next wave brings a boss.",
     over: "Game over", result: (s, w) => `${s} ${s === 1 ? "point" : "points"}, reached wave ${w}.`, name: "Your name", save: "Add", good: "That makes your top 10.", failed: "Your browser does not allow storage here.",
-    none: "No entries yet.", row: (s, w) => `${s} · wave ${w}`, clear: "Delete your top 10 on this device?", level: n => `level ${n}`, fresh: "new weapon", stronger: "+60% base damage", blade: ", one more blade", yours: "You have: ",
+    none: "No entries yet", row: (s, w) => `${s} · wave ${w}`, clear: "Delete your top 10 on this device?", level: n => `level ${n}`, fresh: "new weapon", stronger: "+60% base damage", blade: ", one more blade", yours: "You have: ",
     more: n => `Show all ${n}`, loading: "Loading …", away: "The list for everyone cannot be reached right now.", goodAll: "That makes the list for everyone.",
     share: "Also add it to the list for everyone. Name, points and wave are then public.", public: "Name, points and wave are then public.", saveAll: "Add for everyone",
     sending: "Adding it for everyone …", shared: n => `Added for everyone: place ${n}.`, sharedOut: "Added for everyone.", lost: "Adding it for everyone did not work: the server cannot be reached right now.",
@@ -178,7 +178,7 @@
     canvas.width = canvas.height = size * dpr; canvas.style.width = canvas.style.height = size + "px"; ctx.setTransform(size * dpr / VIEW, 0, 0, size * dpr / VIEW, 0, 0); draw();
   }
   function hud() {
-    $("wave").textContent = g ? g.wave : "–"; $("left").textContent = g ? Math.max(0, Math.ceil(g.time)) : "–"; $("coins").textContent = g ? g.coins : 0; $("points").textContent = g ? g.score : 0;
+    $("wave").textContent = g ? g.wave : "-"; $("left").textContent = g ? Math.max(0, Math.ceil(g.time)) : "-"; $("coins").textContent = g ? g.coins : 0; $("points").textContent = g ? g.score : 0;
     const hp = g ? Math.ceil(g.p.hp) : 20, max = g ? A.maxHp(g) : 20; $("hp").value = hp; $("hp").max = max; $("hp").textContent = $("hptext").textContent = `${hp}/${max}`;
     $("dash").classList.toggle("ready", !!g && g.p.rest <= 0);
   }
