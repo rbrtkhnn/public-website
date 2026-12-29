@@ -71,7 +71,7 @@ footer span, footer a { padding: 12px 0; text-decoration: none; } footer nav { d
 .btn, .controls .btn, .who .btn { border-color: var(--text); background: var(--text); color: var(--bg); }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; }
 .controls:has(> [hidden]:only-child), .controls [hidden], .haku [hidden] { display: none; }
-.controls button:disabled { opacity: .5; cursor: default; }
+.controls button:disabled { border-color: var(--line); background: none; color: var(--muted); cursor: default; }
 .stats { margin-left: auto; font: .8rem var(--mono); color: var(--muted); }
 @media (max-width: 480px) { .stats { margin-left: 0; } .btn, .controls button, .controls a, .who button { padding: 8px 12px; }
   .controls:not(.haku *) > button:not(:only-of-type) { flex: 1 1 auto; }  /* phone: rows of buttons end on the page's edges; four stand two by two */
