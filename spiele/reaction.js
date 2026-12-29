@@ -9,8 +9,8 @@
 
   function show(s, text) {
     state = s; pad.dataset.state = s; pad.textContent = text;
-    $("rt-last").textContent = times.length ? times[times.length - 1] + " ms" : "–";
-    $("rt-median").textContent = times.length ? Math.round(median(times.slice(-5))) + " ms" : "–";
+    $("rt-last").textContent = times.length ? times[times.length - 1] + " ms" : "-";
+    $("rt-median").textContent = times.length ? Math.round(median(times.slice(-5))) + " ms" : "-";
     $("rt-n").textContent = times.length;
   }
 

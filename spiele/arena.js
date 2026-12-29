@@ -122,7 +122,7 @@
     canvas.width = canvas.height = size * dpr; canvas.style.width = canvas.style.height = size + "px"; ctx.setTransform(size * dpr / VIEW, 0, 0, size * dpr / VIEW, 0, 0); draw();
   }
   function hud() {
-    $("wave").textContent = g ? g.wave : "–"; $("left").textContent = g ? Math.max(0, Math.ceil(g.time)) : "–"; $("coins").textContent = g ? g.coins : 0; $("points").textContent = g ? g.score : 0;
+    $("wave").textContent = g ? g.wave : "-"; $("left").textContent = g ? Math.max(0, Math.ceil(g.time)) : "-"; $("coins").textContent = g ? g.coins : 0; $("points").textContent = g ? g.score : 0;
     const hp = g ? Math.ceil(g.p.hp) : 20, max = g ? A.maxHp(g) : 20; $("hp").value = hp; $("hp").max = max; $("hp").textContent = $("hptext").textContent = `${hp}/${max}`;
     $("dash").classList.toggle("ready", !!g && g.p.rest <= 0);
   }

@@ -100,13 +100,13 @@
     box.forEach((x, b) => {
       const got = g?.got[b] ?? null, p = got === null && live ? E.sets[set].points?.[b] : got;
       x.disabled = !live || got !== null; x.dataset.state = got !== null ? "done" : live ? "open" : "";
-      x.lastChild.textContent = p ?? "–";
+      x.lastChild.textContent = p ?? "-";
       x.setAttribute("aria-label", `${T.boxes[b]}: ${p ?? T.empty}${got === null && live ? " " + T.points(p) : ""}`);
     });
     const up = g ? g.got.slice(0, 6).reduce((a, x) => a + (x ?? 0), 0) : 0;
     bonusRow.lastChild.textContent = up >= 63 ? 35 : `${up}/63`;
     bonusRow.dataset.state = up >= 63 ? "done" : "";
-    $("total").textContent = g ? g.score : 0; $("lost").textContent = g && !g.coach ? "–" : num(g ? g.lost : 0);
+    $("total").textContent = g ? g.score : 0; $("lost").textContent = g && !g.coach ? "-" : num(g ? g.lost : 0);
     $("throw").textContent = playing ? T.roll(Math.min(3, g.thrown + 1)) : T.start;
     $("throw").disabled = playing && (g.thrown === 3 || (live && g.kept.every(Boolean)));
   }

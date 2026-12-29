@@ -47,7 +47,7 @@ pad.on.keydown({ key: "a", repeat: false, preventDefault() {} }); assert.strictE
 // Reset clears times and the pending timer.
 els["rt-reset"].on.click(); assert.strictEqual(timers.length, 0);
 assert.strictEqual(pad.dataset.state, "idle");
-assert.strictEqual(els["rt-median"].textContent, "–"); assert.strictEqual(els["rt-n"].textContent, 0);
+assert.strictEqual(els["rt-median"].textContent, "-"); assert.strictEqual(els["rt-n"].textContent, 0);
 
 // Even count: median of two middles.
 round(100); round(301);
